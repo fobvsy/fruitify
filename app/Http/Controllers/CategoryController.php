@@ -9,7 +9,7 @@ class CategoryController extends Controller
 {
     public function index()
     {
-        $categories = Category::latest()->get();
+        $categories = Category::withCount('products')->latest()->get();
 
         return view('categories.index', compact('categories'));
     }
@@ -52,6 +52,11 @@ class CategoryController extends Controller
 
     public function destroy(Category $category)
     {
+        if ($category->products()->exists()) {
+            return redirect()->route('categories.index')
+                ->with('error', 'Kategori "' . $category->name . '" tidak dapat dihapus karena masih digunakan oleh produk buah.');
+        }
+
         $category->delete();
 
         return redirect()->route('categories.index')
