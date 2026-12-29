@@ -17,11 +17,15 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
+        $adminEmail = env('ADMIN_EMAIL', 'admin@fruitify.test');
+        $adminName = env('ADMIN_NAME', 'Admin Fruitify');
+        $adminPassword = env('ADMIN_PASSWORD', 'password');
+
         $admin = User::updateOrCreate(
-            ['email' => 'admin@fruitify.test'],
+            ['email' => $adminEmail],
             [
-                'name' => 'Admin Fruitify',
-                'password' => Hash::make('password'),
+                'name' => $adminName,
+                'password' => Hash::make($adminPassword),
                 'role' => User::ROLE_ADMIN,
                 'phone' => '081200000001',
                 'address' => 'Kantor Fruitify Kampus',
