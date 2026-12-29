@@ -479,6 +479,61 @@
         </div>
     @endif
 </section>
+
+{{-- Editorial Banner + Floating Card: Sorotan Modul Edukasi (DESIGN.md Section 4.6) --}}
+@if(isset($featuredArticle) && $featuredArticle)
+    <section class="mt-16">
+        <div class="relative rounded-3xl overflow-hidden min-h-[380px] sm:min-h-[440px] flex items-center justify-center p-5 sm:p-10 border border-gray-200 shadow-sm">
+            @if($featuredArticle->thumbnail)
+                <img src="{{ asset('storage/' . $featuredArticle->thumbnail) }}"
+                     alt="{{ $featuredArticle->title }}"
+                     class="absolute inset-0 w-full h-full object-cover">
+                <div class="absolute inset-0 bg-green-950/55" aria-hidden="true"></div>
+            @else
+                <div class="absolute inset-0 bg-gradient-to-br from-green-950 via-green-900 to-green-800" aria-hidden="true"></div>
+                <div class="absolute -top-24 -right-24 w-80 h-80 rounded-full bg-green-500/20 blur-3xl" aria-hidden="true"></div>
+                <div class="absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-orange-500/20 blur-3xl" aria-hidden="true"></div>
+            @endif
+
+            <div class="relative z-10 bg-white rounded-2xl p-6 sm:p-8 max-w-xl w-full shadow-xl">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-green-50 text-green-700">
+                        Edukasi · {{ $featuredArticle->topic }}
+                    </span>
+                    <span class="text-xs text-gray-500">{{ $featuredArticle->display_date }}</span>
+                </div>
+
+                <h2 class="text-2xl sm:text-3xl font-bold text-gray-900 tracking-tight leading-snug">
+                    {{ $featuredArticle->title }}
+                </h2>
+
+                <p class="mt-3 text-sm sm:text-base text-gray-600 leading-relaxed line-clamp-3">
+                    {{ $featuredArticle->summary_excerpt }}
+                </p>
+
+                <div class="mt-5 pt-4 border-t border-gray-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="text-xs text-gray-500">
+                        <span class="font-semibold text-gray-800">{{ $featuredArticle->author?->name ?? 'Tim Edukasi Fruitify' }}</span>
+                        @if($featuredArticle->products->isNotEmpty())
+                            <span class="mx-1.5">&middot;</span>
+                            <span class="text-orange-600 font-semibold">{{ $featuredArticle->products->count() }} buah terkait</span>
+                        @endif
+                    </div>
+                    <div class="flex items-center gap-2.5">
+                        <a href="{{ route('articles.index') }}"
+                           class="bg-white hover:bg-green-50 text-gray-800 border border-gray-200 text-sm font-medium rounded-xl px-4 py-2.5 transition">
+                            Semua Artikel
+                        </a>
+                        <a href="{{ route('articles.show', $featuredArticle->slug) }}"
+                           class="bg-gradient-to-b from-green-600 to-green-700 hover:from-green-700 hover:to-green-800 text-white text-sm font-semibold rounded-xl px-6 py-2.5 shadow-sm transition">
+                            Baca Artikel
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+@endif
 @endsection
 
 @push('scripts')

@@ -2,8 +2,9 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Product;
 use App\Models\Category;
+use App\Models\EducationArticle;
+use App\Models\Product;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 
@@ -11,7 +12,14 @@ class ProductController extends Controller
 {
     public function index(Request $request)
     {
-        return view('products.index', $this->getCatalogData($request));
+        $data = $this->getCatalogData($request);
+        $data['featuredArticle'] = EducationArticle::published()
+            ->with(['author', 'products'])
+            ->latest('published_at')
+            ->latest()
+            ->first();
+
+        return view('products.index', $data);
     }
 
     public function catalog(Request $request)

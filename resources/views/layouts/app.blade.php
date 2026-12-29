@@ -93,7 +93,8 @@
                         <h3 class="font-heading text-sm font-semibold text-white tracking-wide uppercase mb-4">Katalog</h3>
                         <ul class="space-y-2.5 text-sm text-green-100/75">
                             <li><a href="{{ route('products.index') }}" class="hover:text-white transition">Semua Produk</a></li>
-                            <li><a href="{{ route('products.index', ['stock' => 'available']) }}#katalog" class="hover:text-white transition">Stok Tersedia</a></li>
+                            <li><a href="{{ route('fruits.index') }}" class="hover:text-white transition">Katalog Buah</a></li>
+                            <li><a href="{{ route('articles.index') }}" class="hover:text-white transition">Edukasi Gizi</a></li>
                             <li><a href="{{ route('products.index', ['sort' => 'price_asc']) }}#katalog" class="hover:text-white transition">Hemat Mahasiswa</a></li>
                         </ul>
                     </div>
@@ -106,6 +107,7 @@
                             @else
                                 @if(auth()->user()->isAdmin())
                                     <li><a href="{{ route('admin.dashboard') }}" class="hover:text-white transition">Dashboard Admin</a></li>
+                                    <li><a href="{{ route('admin.articles.index') }}" class="hover:text-white transition">Artikel Edukasi</a></li>
                                     <li><a href="{{ route('admin.orders.index') }}" class="hover:text-white transition">Manajemen Pesanan</a></li>
                                     <li><a href="{{ route('categories.index') }}" class="hover:text-white transition">Kategori</a></li>
                                 @else

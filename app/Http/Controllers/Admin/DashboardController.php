@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Category;
+use App\Models\EducationArticle;
 use App\Models\Order;
 use App\Models\Product;
 use App\Models\User;
@@ -20,6 +21,8 @@ class DashboardController extends Controller
             'pending_orders' => Order::where('order_status', Order::STATUS_PENDING)->count(),
             'revenue' => (float) Order::where('order_status', Order::STATUS_SELESAI)->sum('total_amount'),
             'students' => User::where('role', User::ROLE_MAHASISWA)->count(),
+            'articles' => EducationArticle::count(),
+            'published_articles' => EducationArticle::published()->count(),
         ];
 
         $recentOrders = Order::with(['user', 'items'])

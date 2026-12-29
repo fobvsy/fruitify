@@ -11,10 +11,14 @@
         <h1 class="text-3xl font-bold text-gray-900 tracking-tight">Dashboard Admin</h1>
         <p class="mt-1 text-sm text-gray-600">Pantau performa katalog buah, transaksi mahasiswa, dan pesanan masuk.</p>
     </div>
-    <div class="flex items-center gap-2.5">
+    <div class="flex flex-wrap items-center gap-2.5">
         <a href="{{ route('products.create') }}"
            class="bg-gradient-to-b from-green-600 to-green-700 hover:from-green-700 hover:to-green-800 text-white text-sm font-semibold rounded-xl px-5 py-2.5 shadow-sm transition">
             + Tambah Produk
+        </a>
+        <a href="{{ route('admin.articles.create') }}"
+           class="bg-white hover:bg-green-50 text-gray-800 border border-gray-200 text-sm font-medium rounded-xl px-4 py-2.5 transition">
+            + Tulis Artikel
         </a>
         <a href="{{ route('admin.orders.index') }}"
            class="bg-white hover:bg-green-50 text-gray-800 border border-gray-200 text-sm font-medium rounded-xl px-4 py-2.5 transition">
@@ -46,9 +50,12 @@
     </div>
 
     <div class="bg-white border border-gray-200 rounded-2xl p-5 shadow-sm">
-        <p class="text-xs font-semibold uppercase tracking-wider text-gray-500">Akun Mahasiswa</p>
-        <p class="mt-2 font-heading text-3xl font-bold text-gray-900">{{ $stats['students'] }}</p>
-        <p class="mt-1 text-xs text-gray-500">Pengguna terdaftar</p>
+        <div class="flex items-center justify-between gap-2">
+            <p class="text-xs font-semibold uppercase tracking-wider text-gray-500">Artikel Edukasi</p>
+            <a href="{{ route('admin.articles.index') }}" class="text-xs font-semibold text-green-600 hover:text-green-700">Kelola &rarr;</a>
+        </div>
+        <p class="mt-2 font-heading text-3xl font-bold text-gray-900">{{ $stats['articles'] }}</p>
+        <p class="mt-1 text-xs text-gray-500">{{ $stats['published_articles'] }} tayang · {{ $stats['students'] }} mahasiswa</p>
     </div>
 </div>
 
