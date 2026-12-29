@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', 'Tambah Produk Buah — Admin Fruitify')
+@section('title', 'Tambah Produk Buah | Admin Fruitify')
 
 @section('content')
 <div class="max-w-3xl mx-auto">
@@ -40,7 +40,7 @@
                 </label>
                 <select id="category_id" name="category_id"
                         class="w-full bg-white border {{ $errors->has('category_id') ? 'border-red-400 focus:ring-red-500 focus:border-red-500' : 'border-gray-300 focus:ring-green-500 focus:border-green-500' }} rounded-xl px-4 py-2.5 text-gray-900 focus:outline-none focus:ring-2 transition">
-                    <option value="">-- Pilih Kategori --</option>
+                    <option value="">Pilih kategori</option>
                     @foreach($categories as $category)
                         <option value="{{ $category->id }}" {{ old('category_id') == $category->id ? 'selected' : '' }}>
                             {{ $category->name }}

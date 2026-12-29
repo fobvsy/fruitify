@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', 'Tulis Artikel Edukasi — Admin Fruitify')
+@section('title', 'Tulis Artikel Edukasi | Admin Fruitify')
 
 @section('content')
 <div class="max-w-4xl mx-auto">

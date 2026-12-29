@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', 'Manajemen Pesanan — Fruitify Admin')
+@section('title', 'Manajemen Pesanan | Admin Fruitify')
 
 @section('content')
 <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">

@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', 'Kategori Buah — Admin Fruitify')
+@section('title', 'Kategori Buah | Admin Fruitify')
 
 @section('content')
 {{-- Page Header --}}

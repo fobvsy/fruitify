@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', $article->title . ' — Edukasi Fruitify')
+@section('title', $article->title . ' | Edukasi Fruitify')
 
 @section('content')
 {{-- Comfortable Reading Container (DESIGN.md Section 5.D: max-w-3xl mx-auto) --}}
@@ -24,7 +24,7 @@
 
     @if(! $article->isPublished())
         <div class="mb-6 bg-amber-50 border border-amber-200 text-amber-800 rounded-2xl px-4 py-3 text-sm font-medium">
-            Mode Pratinjau Admin — Artikel ini masih berstatus <strong>Draft</strong> dan belum tampil untuk publik.
+            Mode Pratinjau Admin: artikel ini masih berstatus <strong>Draft</strong> dan belum tampil untuk publik.
         </div>
     @endif
 
@@ -167,7 +167,7 @@
                     Rekomendasi Buah Terkait
                 </h2>
                 <p class="mt-1 text-sm text-gray-600">
-                    {{ $usingFallbackProducts ? 'Pilihan buah segar tersedia di katalog Fruitify yang bisa langsung kamu pesan.' : 'Buah segar pilihan yang dibahas pada panduan ini — bisa langsung masuk ke keranjang belanjamu.' }}
+                    {{ $usingFallbackProducts ? 'Pilihan buah segar tersedia di katalog Fruitify yang bisa langsung kamu pesan.' : 'Buah segar yang dibahas pada artikel ini. Kamu bisa langsung menambahkannya ke keranjang.' }}
                 </p>
             </div>
             <a href="{{ route('fruits.index') }}"

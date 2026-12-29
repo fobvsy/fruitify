@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Daftar Akun Mahasiswa — Fruitify')
+@section('title', 'Daftar Akun Mahasiswa | Fruitify')
 
 @section('content')
 <div class="max-w-5xl mx-auto my-4 lg:my-8 bg-white border border-gray-200 rounded-3xl overflow-hidden shadow-sm grid grid-cols-1 lg:grid-cols-2">
@@ -19,7 +19,7 @@
                 Mulai hidup sehat dengan buah segar pilihan kampus.
             </h2>
             <p class="mt-4 text-sm sm:text-base text-green-100/80 leading-relaxed">
-                Buat akun mahasiswa dalam hitungan detik untuk mulai menambahkan buah favorit ke keranjang dan memesan langsung ke kos atau area kampus.
+                Buat akun mahasiswa sekali saja untuk menyimpan alamat kos, menambahkan buah ke keranjang, dan memesan pengantaran ke area kampus.
             </p>
         </div>
 
@@ -34,7 +34,7 @@
             </li>
             <li class="flex items-center gap-2.5">
                 <span class="w-6 h-6 rounded-lg bg-green-600/40 text-green-200 flex items-center justify-center shrink-0">✓</span>
-                Pantau riwayat &amp; status pengiriman real-time
+                Pantau riwayat dan status pengiriman di akunmu
             </li>
         </ul>
     </div>

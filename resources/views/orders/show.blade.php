@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Detail Pesanan ' . $order->order_number . ' — Fruitify')
+@section('title', 'Detail Pesanan ' . $order->order_number . ' | Fruitify')
 
 @section('content')
 <div class="mb-6">

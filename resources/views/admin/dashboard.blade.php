@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', 'Dashboard Admin — Fruitify')
+@section('title', 'Dashboard Admin | Fruitify')
 
 @section('content')
 @php
@@ -18,7 +18,7 @@
         </span>
         <h1 class="text-3xl font-bold text-gray-900 tracking-tight">Dashboard Admin</h1>
         <p class="mt-1 text-sm text-gray-600">
-            Pantau performa transaksi, kesehatan stok buah, dan aktivitas mahasiswa secara real-time.
+            Pantau performa transaksi, kesehatan stok buah, dan aktivitas mahasiswa dari data terbaru.
         </p>
     </div>
 

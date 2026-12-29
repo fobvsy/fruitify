@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Masuk — Fruitify')
+@section('title', 'Masuk | Fruitify')
 
 @section('content')
 <div class="max-w-5xl mx-auto my-4 lg:my-8 bg-white border border-gray-200 rounded-3xl overflow-hidden shadow-sm grid grid-cols-1 lg:grid-cols-2">
@@ -13,13 +13,13 @@
         <div class="relative z-10">
             <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur text-green-100 text-xs font-semibold">
                 <span class="w-1.5 h-1.5 rounded-full bg-orange-500" aria-hidden="true"></span>
-                Fresh Orchard · Editorial Edition
+                Fruitify Kampus
             </span>
             <h2 class="mt-6 text-3xl sm:text-4xl font-bold tracking-tight leading-tight text-white">
                 Segar setiap hari untuk mendukung aktivitas kampusmu.
             </h2>
             <p class="mt-4 text-sm sm:text-base text-green-100/80 leading-relaxed">
-                Masuk untuk mengelola keranjang belanja buah segar, melakukan checkout cepat, dan memantau status pesananmu secara langsung.
+                Masuk untuk mengatur keranjang belanja buah segar, menyelesaikan checkout, dan memantau status pesananmu.
             </p>
         </div>
 

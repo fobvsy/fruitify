@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Artikel Edukasi Buah — Fruitify')
+@section('title', 'Artikel Edukasi Buah | Fruitify')
 
 @section('content')
 {{-- Page Header --}}
@@ -14,7 +14,7 @@
             Artikel Edukasi Buah
         </h1>
         <p class="mt-2 text-base text-gray-600 max-w-2xl leading-relaxed">
-            Panduan memilih jenis buah berkualitas, mengenal kandungan gizi, dan tips menjaga kesegaran buah untuk mahasiswa — langsung terhubung ke katalog produk Fruitify.
+            Panduan memilih jenis buah berkualitas, kandungan gizi, dan cara menjaga kesegaran buah untuk mahasiswa. Setiap artikel terhubung langsung ke katalog Fruitify.
         </p>
     </div>
 

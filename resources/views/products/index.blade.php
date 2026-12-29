@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Fruitify — Buah Segar Berkualitas untuk Mahasiswa')
+@section('title', 'Fruitify | Buah Segar Berkualitas untuk Mahasiswa')
 
 @section('hero')
 {{-- Split-Screen 50/50 Editorial Hero --}}
@@ -139,7 +139,7 @@
                 </h1>
 
                 <p class="mt-5 text-base text-gray-600 leading-relaxed">
-                    Jelajahi buah segar pilihan harian dengan harga transparan, lengkap dengan panduan gizi dan tips memilih buah berkualitas langsung dari katalog Fruitify.
+                    Pilih buah segar harian dengan harga jelas, lengkap dengan panduan gizi dan cara memilih buah yang matang langsung di katalog Fruitify.
                 </p>
 
                 {{-- Primary & Secondary Actions --}}
@@ -193,8 +193,8 @@
                 <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
             </svg>
         </span>
-        <h3 class="text-sm sm:text-base font-semibold text-gray-900 leading-snug">Kategori Terorganisir</h3>
-        <p class="mt-1 text-xs sm:text-sm text-gray-600 leading-snug sm:leading-relaxed line-clamp-2 sm:line-clamp-none">Filter buah tropis, lokal, atau pilihan favorit hanya dalam satu klik.</p>
+        <h3 class="text-sm sm:text-base font-semibold text-gray-900 leading-snug">Filter Cepat per Kategori</h3>
+        <p class="mt-1 text-xs sm:text-sm text-gray-600 leading-snug sm:leading-relaxed line-clamp-2 sm:line-clamp-none">Saring buah lokal, tropis, atau kaya vitamin C langsung di halaman Buah.</p>
     </div>
 
     <div class="bg-white border border-gray-200 rounded-2xl p-3.5 sm:p-5 shadow-sm">
@@ -204,8 +204,8 @@
                 <path d="m19 9-5 5-4-4-3 3"/>
             </svg>
         </span>
-        <h3 class="text-sm sm:text-base font-semibold text-gray-900 leading-snug">Stok Selalu Terpantau</h3>
-        <p class="mt-1 text-xs sm:text-sm text-gray-600 leading-snug sm:leading-relaxed line-clamp-2 sm:line-clamp-none">Indikator otomatis untuk stok tersedia, menipis, maupun habis.</p>
+        <h3 class="text-sm sm:text-base font-semibold text-gray-900 leading-snug">Info Stok Jelas</h3>
+        <p class="mt-1 text-xs sm:text-sm text-gray-600 leading-snug sm:leading-relaxed line-clamp-2 sm:line-clamp-none">Jumlah stok tersisa dan penanda stok menipis tampil di tiap produk.</p>
     </div>
 </section>
 
@@ -214,10 +214,10 @@
     <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
         <div>
             <h2 class="text-2xl sm:text-3xl font-bold text-gray-900 tracking-tight leading-tight">
-                Eksplorasi buah sesuai kebutuhanmu.
+                Pilihan buah segar hari ini.
             </h2>
             <p class="mt-1.5 text-sm sm:text-base text-gray-600">
-                Buah segar pilihan harian, siap langsung masuk keranjang belanjamu.
+                Pilih buah yang kamu butuhkan dan masukkan langsung ke keranjang.
             </p>
         </div>
 

@@ -31,7 +31,7 @@
                 </label>
                 <select id="topic" name="topic"
                         class="w-full bg-white border {{ $errors->has('topic') ? 'border-red-400 focus:ring-red-500 focus:border-red-500' : 'border-gray-300 focus:ring-green-500 focus:border-green-500' }} rounded-xl px-4 py-2.5 text-gray-900 focus:outline-none focus:ring-2 transition">
-                    <option value="">-- Pilih Topik --</option>
+                    <option value="">Pilih topik</option>
                     @foreach($topics as $topic)
                         <option value="{{ $topic }}" {{ old('topic', $isEdit ? $article->topic : '') === $topic ? 'selected' : '' }}>
                             {{ $topic }}

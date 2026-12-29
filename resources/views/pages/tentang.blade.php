@@ -1,23 +1,20 @@
 @extends('layouts.app')
 
-@section('title', 'Tentang Kami — Fruitify')
+@section('title', 'Tentang Kami | Fruitify')
 
 @section('content')
 @php
     $developers = [
         [
             'name' => 'Farrel Fernanda Raditya',
-            'role' => 'Autentikasi, Keranjang & Manajemen Pesanan',
             'initials' => 'FF',
         ],
         [
             'name' => 'Syahru Romadhon',
-            'role' => 'Katalog Produk, Kategori & UI/UX',
             'initials' => 'SR',
         ],
         [
             'name' => 'Indratama Faturohim',
-            'role' => 'Modul Artikel Edukasi Buah',
             'initials' => 'IF',
         ],
     ];
@@ -39,7 +36,7 @@
             </div>
         </div>
         <p class="mt-4 text-base text-gray-600 leading-relaxed">
-            <strong>Fruitify</strong> adalah aplikasi web penjualan buah berkualitas sekaligus media edukasi gizi praktis yang dirancang khusus untuk kebutuhan harian mahasiswa. Dibangun menggunakan Laravel, Tailwind CSS, dan standar desain <em>Fresh Orchard — Editorial Edition</em>.
+            <strong>Fruitify</strong> dibuat agar mahasiswa bisa membeli buah segar dengan harga jelas, sekaligus membaca panduan gizi dan cara memilih buah yang baik untuk konsumsi harian.
         </p>
 
         <div class="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-4 pt-6 border-t border-gray-100 text-sm">
@@ -67,16 +64,15 @@
                         {{ $dev['initials'] }}
                     </span>
                     <h3 class="text-base font-semibold text-gray-900">{{ $dev['name'] }}</h3>
-                    <p class="mt-1 text-sm text-gray-600 leading-relaxed">{{ $dev['role'] }}</p>
                 </div>
             @endforeach
         </div>
     </section>
 
     <div class="flex flex-wrap items-center gap-3">
-        <a href="{{ route('products.index') }}#katalog"
+        <a href="{{ route('fruits.index') }}"
            class="bg-gradient-to-b from-green-600 to-green-700 hover:from-green-700 hover:to-green-800 text-white text-sm font-semibold rounded-xl px-6 py-2.5 shadow-sm transition">
-            Jelajahi Katalog Buah
+            Lihat Daftar Buah
         </a>
         <a href="{{ route('articles.index') }}"
            class="bg-white hover:bg-green-50 text-gray-800 border border-gray-200 text-sm font-medium rounded-xl px-5 py-2.5 transition">

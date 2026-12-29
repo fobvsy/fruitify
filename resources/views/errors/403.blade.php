@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Akses Ditolak — Fruitify')
+@section('title', 'Akses Ditolak | Fruitify')
 
 @section('content')
 <div class="max-w-lg mx-auto my-10 bg-white border border-gray-200 rounded-2xl p-10 text-center shadow-sm">
@@ -16,7 +16,7 @@
         {{ $exception->getMessage() ?: 'Anda tidak memiliki hak akses untuk membuka halaman ini.' }}
     </p>
     <div class="mt-7 flex flex-col sm:flex-row items-center justify-center gap-3">
-        <a href="{{ route('products.index') }}"
+        <a href="{{ route('home') }}"
            class="w-full sm:w-auto bg-gradient-to-b from-green-600 to-green-700 hover:from-green-700 hover:to-green-800 text-white font-semibold rounded-xl px-6 py-2.5 text-sm shadow-sm transition">
             Kembali ke Katalog
         </a>

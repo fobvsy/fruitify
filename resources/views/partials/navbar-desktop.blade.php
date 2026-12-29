@@ -55,7 +55,7 @@
 
             {{-- Right: Search Bar + Cart Badge + Auth/Profile --}}
             <div class="flex items-center gap-3 shrink-0">
-                <form action="{{ route('home') }}#katalog" method="GET" class="hidden lg:flex items-center relative">
+                <form action="{{ route('fruits.index') }}" method="GET" class="hidden lg:flex items-center relative">
                     <svg class="w-4 h-4 text-gray-400 absolute left-3.5 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <circle cx="11" cy="11" r="8"/>
                         <path d="m21 21-4.3-4.3"/>

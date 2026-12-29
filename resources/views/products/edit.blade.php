@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', 'Edit Produk — ' . $product->name . ' | Admin Fruitify')
+@section('title', 'Edit Produk: ' . $product->name . ' | Admin Fruitify')
 
 @section('content')
 <div class="max-w-3xl mx-auto">
