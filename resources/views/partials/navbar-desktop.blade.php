@@ -1,11 +1,11 @@
 {{-- Desktop Sticky Editorial Navbar (hidden on mobile) --}}
-<header class="hidden md:block sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-gray-100">
+<header class="hidden md:block sticky top-0 z-50 bg-white/75 supports-[backdrop-filter]:bg-white/70 backdrop-blur-md backdrop-saturate-150 border-b border-gray-200/60 shadow-[0_4px_24px_rgba(17,24,39,0.05)]">
     <div class="max-w-7xl mx-auto px-6 lg:px-8">
         <div class="flex items-center justify-between h-[72px] gap-4">
 
             {{-- Left: Brand + Desktop Menu --}}
             <div class="flex items-center gap-6 lg:gap-8 min-w-0">
-                <a href="{{ route('products.index') }}" class="flex items-center gap-2.5 group shrink-0">
+                <a href="{{ route('home') }}" class="flex items-center gap-2.5 group shrink-0">
                     <img src="{{ asset('images/fruitify-icon.png') }}"
                          alt="Logo Fruitify"
                          class="w-10 h-10 object-contain shrink-0 group-hover:scale-105 transition">
@@ -14,10 +14,10 @@
 
                 @php
                     $isAdmin = auth()->check() && auth()->user()->isAdmin();
-                    $berandaRoute = $isAdmin ? route('admin.dashboard') : route('products.index');
+                    $berandaRoute = $isAdmin ? route('admin.dashboard') : route('home');
                     $berandaActive = $isAdmin
                         ? request()->routeIs('admin.dashboard')
-                        : request()->routeIs('products.index');
+                        : request()->routeIs('home', 'products.index');
 
                     $buahActive = request()->routeIs('fruits.*');
 
@@ -55,7 +55,7 @@
 
             {{-- Right: Search Bar + Cart Badge + Auth/Profile --}}
             <div class="flex items-center gap-3 shrink-0">
-                <form action="{{ route('products.index') }}#katalog" method="GET" class="hidden lg:flex items-center relative">
+                <form action="{{ route('home') }}#katalog" method="GET" class="hidden lg:flex items-center relative">
                     <svg class="w-4 h-4 text-gray-400 absolute left-3.5 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <circle cx="11" cy="11" r="8"/>
                         <path d="m21 21-4.3-4.3"/>
@@ -63,7 +63,7 @@
                     <input type="search" name="q" value="{{ request('q') }}"
                            placeholder="Cari Apel Malang, Pisang..."
                            aria-label="Cari produk buah"
-                           class="w-52 xl:w-64 rounded-full bg-gray-50 border border-gray-200 pl-10 pr-4 py-2 text-sm text-gray-900 placeholder-gray-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-green-500 transition">
+                           class="w-52 xl:w-64 rounded-full bg-white/65 border border-gray-200/80 pl-10 pr-4 py-2 text-sm text-gray-900 placeholder-gray-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-green-500 transition">
                 </form>
 
                 @guest

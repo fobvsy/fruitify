@@ -28,7 +28,7 @@ class AuthTest extends TestCase
             'role' => 'admin',
         ]);
 
-        $response->assertRedirect(route('products.index'));
+        $response->assertRedirect(route('home'));
         $this->assertAuthenticated();
         $this->assertDatabaseHas('users', [
             'email' => 'budi@kampus.test',
@@ -66,7 +66,7 @@ class AuthTest extends TestCase
             'password' => 'password',
         ]);
 
-        $response->assertRedirect(route('products.index'));
+        $response->assertRedirect(route('home'));
         $this->assertAuthenticatedAs($student);
     }
 
@@ -115,7 +115,7 @@ class AuthTest extends TestCase
 
         $this->actingAs($user)
             ->post(route('logout'))
-            ->assertRedirect(route('products.index'));
+            ->assertRedirect(route('home'));
 
         $this->assertGuest();
     }

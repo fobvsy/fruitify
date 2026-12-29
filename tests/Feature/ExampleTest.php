@@ -12,11 +12,10 @@ class ExampleTest extends TestCase
     /**
      * A basic test example.
      */
-    public function test_the_application_redirects_home_to_catalog(): void
+    public function test_the_application_serves_home_and_public_pages(): void
     {
-        $response = $this->get('/');
-
-        $response->assertRedirect(route('products.index'));
+        $this->get('/')->assertOk();
+        $this->get(route('home'))->assertOk();
         $this->get(route('products.index'))->assertOk();
         $this->get(route('fruits.index'))->assertOk();
         $this->get(route('articles.index'))->assertOk();

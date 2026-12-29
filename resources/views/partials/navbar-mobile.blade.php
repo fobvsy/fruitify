@@ -1,10 +1,10 @@
 {{-- Mobile Navigation: Compact Top Utility Bar + Fixed Bottom Navbar --}}
 @php
     $isAdmin = auth()->check() && auth()->user()->isAdmin();
-    $berandaRoute = $isAdmin ? route('admin.dashboard') : route('products.index');
+    $berandaRoute = $isAdmin ? route('admin.dashboard') : route('home');
     $berandaActive = $isAdmin
         ? request()->routeIs('admin.dashboard')
-        : request()->routeIs('products.index');
+        : request()->routeIs('home', 'products.index');
 
     $buahActive = request()->routeIs('fruits.*');
 
@@ -17,9 +17,9 @@
 @endphp
 
 {{-- Compact Mobile Top Header (Brand + Cart + Account) --}}
-<header class="md:hidden sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-gray-100">
+<header class="md:hidden sticky top-0 z-40 bg-white/75 supports-[backdrop-filter]:bg-white/70 backdrop-blur-md backdrop-saturate-150 border-b border-gray-200/60 shadow-[0_4px_20px_rgba(17,24,39,0.05)]">
     <div class="px-4 h-14 flex items-center justify-between gap-3">
-        <a href="{{ route('products.index') }}" class="flex items-center gap-2 shrink-0">
+        <a href="{{ route('home') }}" class="flex items-center gap-2 shrink-0">
             <img src="{{ asset('images/fruitify-icon.png') }}"
                  alt="Logo Fruitify"
                  class="w-9 h-9 object-contain shrink-0">
@@ -72,7 +72,7 @@
 
 {{-- Fixed Bottom Mobile Navbar (5 Items: Beranda, Buah, Riwayat, Artikel, Tentang) --}}
 <nav aria-label="Navigasi mobile"
-     class="md:hidden fixed bottom-0 inset-x-0 z-50 bg-white/95 backdrop-blur border-t border-gray-200 shadow-[0_-4px_20px_rgba(0,0,0,0.06)] pb-[env(safe-area-inset-bottom)]">
+     class="md:hidden fixed bottom-0 inset-x-0 z-50 bg-white/80 supports-[backdrop-filter]:bg-white/75 backdrop-blur-md backdrop-saturate-150 border-t border-gray-200/70 shadow-[0_-4px_24px_rgba(17,24,39,0.08)] pb-[env(safe-area-inset-bottom)]">
     <div class="grid grid-cols-5 h-16 px-0.5">
 
         {{-- 1. Beranda --}}

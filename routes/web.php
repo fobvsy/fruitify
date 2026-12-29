@@ -11,11 +11,8 @@ use App\Http\Controllers\OrderController;
 use App\Http\Controllers\ProductController;
 use Illuminate\Support\Facades\Route;
 
-// Public Landing & Catalog
-Route::get('/', function () {
-    return redirect()->route('products.index');
-});
-
+// Public Landing (Beranda) & Catalog
+Route::get('/', [ProductController::class, 'index'])->name('home');
 Route::get('/products', [ProductController::class, 'index'])->name('products.index');
 Route::get('/buah', [ProductController::class, 'catalog'])->name('fruits.index');
 Route::get('/artikel', [EducationArticleController::class, 'index'])->name('articles.index');
@@ -60,6 +57,7 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
 
     Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('/', [AdminDashboardController::class, 'index'])->name('dashboard');
+        Route::get('/products', [ProductController::class, 'adminIndex'])->name('products.index');
         Route::resource('articles', AdminEducationArticleController::class)->except(['show']);
         Route::get('/orders', [AdminOrderController::class, 'index'])->name('orders.index');
         Route::get('/orders/{order}', [AdminOrderController::class, 'show'])->name('orders.show');

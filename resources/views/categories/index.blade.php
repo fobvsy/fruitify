@@ -1,6 +1,6 @@
-@extends('layouts.app')
+@extends('layouts.admin')
 
-@section('title', 'Kategori Buah — Fruitify')
+@section('title', 'Kategori Buah — Admin Fruitify')
 
 @section('content')
 {{-- Page Header --}}
@@ -58,7 +58,7 @@
                             </td>
                             <td class="px-5 py-4 whitespace-nowrap">
                                 @if($category->products_count > 0)
-                                    <a href="{{ route('products.index', ['category' => $category->id]) }}#katalog"
+                                    <a href="{{ route('admin.products.index', ['category' => $category->id]) }}"
                                        class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-orange-50 text-orange-600 hover:bg-orange-100 transition">
                                         {{ $category->products_count }} produk
                                     </a>

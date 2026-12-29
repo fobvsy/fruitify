@@ -71,7 +71,7 @@
             <div class="grid grid-cols-1 md:grid-cols-12 gap-10">
                 {{-- Brand & Info --}}
                 <div class="md:col-span-5">
-                    <a href="{{ route('products.index') }}" class="inline-flex items-center gap-2.5">
+                    <a href="{{ route('home') }}" class="inline-flex items-center gap-2.5">
                         <span class="flex items-center justify-center w-10 h-10 rounded-xl bg-white/95 p-1 shadow-sm shrink-0">
                             <img src="{{ asset('images/fruitify-icon.png') }}"
                                  alt="Logo Fruitify"
@@ -92,10 +92,10 @@
                     <div>
                         <h3 class="font-heading text-sm font-semibold text-white tracking-wide uppercase mb-4">Katalog</h3>
                         <ul class="space-y-2.5 text-sm text-green-100/75">
-                            <li><a href="{{ route('products.index') }}" class="hover:text-white transition">Semua Produk</a></li>
+                            <li><a href="{{ route('home') }}" class="hover:text-white transition">Beranda</a></li>
                             <li><a href="{{ route('fruits.index') }}" class="hover:text-white transition">Katalog Buah</a></li>
                             <li><a href="{{ route('articles.index') }}" class="hover:text-white transition">Edukasi Gizi</a></li>
-                            <li><a href="{{ route('products.index', ['sort' => 'price_asc']) }}#katalog" class="hover:text-white transition">Hemat Mahasiswa</a></li>
+                            <li><a href="{{ route('home', ['sort' => 'price_asc']) }}#katalog" class="hover:text-white transition">Hemat Mahasiswa</a></li>
                         </ul>
                     </div>
                     <div>

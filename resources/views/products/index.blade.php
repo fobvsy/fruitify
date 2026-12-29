@@ -131,60 +131,32 @@
             @endif
         </div>
 
-        {{-- Right Column: Editorial Headline + Inline Filter Bar --}}
+        {{-- Right Column: Editorial Headline + Primary Actions --}}
         <div class="flex items-center px-4 sm:px-8 lg:px-14 xl:px-20 py-10 lg:py-16">
             <div class="w-full max-w-xl">
-                <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-50 text-orange-600 text-xs font-semibold mb-5">
-                    <span class="w-1.5 h-1.5 rounded-full bg-orange-500" aria-hidden="true"></span>
-                    Fresh Orchard · Ramah Mahasiswa
-                </span>
-
                 <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 tracking-tight leading-[1.1]">
                     Buah segar berkualitas, ramah kantong mahasiswa.
                 </h1>
 
                 <p class="mt-5 text-base text-gray-600 leading-relaxed">
-                    Kelola dan jelajahi koleksi buah segar pilihan harian lengkap dengan harga transparan, kategori rapi, dan informasi stok yang selalu diperbarui.
+                    Jelajahi buah segar pilihan harian dengan harga transparan, lengkap dengan panduan gizi dan tips memilih buah berkualitas langsung dari katalog Fruitify.
                 </p>
 
-                {{-- Inline Filter Bar --}}
-                <form action="{{ route('products.index') }}#katalog" method="GET"
-                      class="mt-8 bg-stone-50 border border-gray-200 rounded-2xl p-2 grid grid-cols-1 sm:grid-cols-12 gap-2">
-                    @if(request('q'))
-                        <input type="hidden" name="q" value="{{ request('q') }}">
-                    @endif
-
-                    <select name="category" aria-label="Filter kategori"
-                            class="sm:col-span-4 bg-white border border-gray-200 rounded-xl px-3.5 py-2.5 text-sm text-gray-700 focus:outline-none focus:ring-2 focus:ring-green-500 transition">
-                        <option value="all">Semua Kategori</option>
-                        @foreach($categories as $category)
-                            <option value="{{ $category->id }}" {{ request('category') == $category->id ? 'selected' : '' }}>
-                                {{ $category->name }}
-                            </option>
-                        @endforeach
-                    </select>
-
-                    <select name="stock" aria-label="Filter status stok"
-                            class="sm:col-span-3 bg-white border border-gray-200 rounded-xl px-3.5 py-2.5 text-sm text-gray-700 focus:outline-none focus:ring-2 focus:ring-green-500 transition">
-                        <option value="">Semua Stok</option>
-                        <option value="available" {{ request('stock') === 'available' ? 'selected' : '' }}>Tersedia</option>
-                        <option value="low" {{ request('stock') === 'low' ? 'selected' : '' }}>Menipis</option>
-                        <option value="empty" {{ request('stock') === 'empty' ? 'selected' : '' }}>Habis</option>
-                    </select>
-
-                    <select name="sort" aria-label="Urutkan produk"
-                            class="sm:col-span-3 bg-white border border-gray-200 rounded-xl px-3.5 py-2.5 text-sm text-gray-700 focus:outline-none focus:ring-2 focus:ring-green-500 transition">
-                        <option value="latest" {{ request('sort', 'latest') === 'latest' ? 'selected' : '' }}>Terbaru</option>
-                        <option value="price_asc" {{ request('sort') === 'price_asc' ? 'selected' : '' }}>Termurah</option>
-                        <option value="price_desc" {{ request('sort') === 'price_desc' ? 'selected' : '' }}>Termahal</option>
-                        <option value="name_asc" {{ request('sort') === 'name_asc' ? 'selected' : '' }}>Nama A–Z</option>
-                    </select>
-
-                    <button type="submit"
-                            class="sm:col-span-2 bg-gradient-to-b from-green-600 to-green-700 hover:from-green-700 hover:to-green-800 text-white text-sm font-semibold rounded-xl px-4 py-2.5 shadow-sm transition cursor-pointer">
-                        Cari
-                    </button>
-                </form>
+                {{-- Primary & Secondary Actions --}}
+                <div class="mt-7 flex flex-wrap items-center gap-3">
+                    <a href="{{ route('fruits.index') }}"
+                       class="inline-flex items-center gap-2 bg-gradient-to-b from-green-600 to-green-700 hover:from-green-700 hover:to-green-800 text-white text-sm font-semibold rounded-xl px-6 py-3 shadow-sm transition">
+                        Belanja Buah Segar
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M5 12h14"/>
+                            <path d="m12 5 7 7-7 7"/>
+                        </svg>
+                    </a>
+                    <a href="{{ route('articles.index') }}"
+                       class="inline-flex items-center gap-2 bg-white hover:bg-green-50 text-gray-800 border border-gray-200 text-sm font-medium rounded-xl px-5 py-3 transition">
+                        Baca Panduan Gizi
+                    </a>
+                </div>
             </div>
         </div>
     </div>
@@ -237,187 +209,44 @@
     </div>
 </section>
 
-{{-- Catalog Section --}}
+{{-- Compact Catalog Preview Section --}}
 <section id="katalog" class="scroll-mt-24">
-    <div class="text-center max-w-2xl mx-auto mb-8">
-        <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 tracking-tight leading-tight">
-            Eksplorasi buah sesuai kebutuhanmu.
-        </h2>
-        <p class="mt-3 text-base text-gray-600 leading-relaxed">
-            Pantau stok, ubah harga, dan kelola foto buah segar dalam tampilan kartu editorial maupun tabel ringkas.
-        </p>
-    </div>
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+        <div>
+            <h2 class="text-2xl sm:text-3xl font-bold text-gray-900 tracking-tight leading-tight">
+                Eksplorasi buah sesuai kebutuhanmu.
+            </h2>
+            <p class="mt-1.5 text-sm sm:text-base text-gray-600">
+                Buah segar pilihan harian, siap langsung masuk keranjang belanjamu.
+            </p>
+        </div>
 
-    {{-- Stats & Controls Row --}}
-    <div class="bg-white border border-gray-200 rounded-2xl p-4 shadow-sm mb-8 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-        <div class="flex flex-wrap items-center gap-2 sm:gap-2.5 text-xs sm:text-sm">
-            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-green-50 text-green-700 font-semibold">
-                <span class="w-1.5 h-1.5 rounded-full bg-green-600" aria-hidden="true"></span>
-                {{ $stats['total'] }} Produk
-            </span>
-            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-gray-100 text-gray-700 font-medium">
-                {{ $stats['categories'] }} Kategori
-            </span>
-            @if($stats['low_stock'] > 0)
-                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-orange-50 text-orange-600 font-semibold">
-                    {{ $stats['low_stock'] }} Menipis
-                </span>
-            @endif
-            @if($stats['out_of_stock'] > 0)
-                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-red-50 text-red-600 font-semibold">
-                    {{ $stats['out_of_stock'] }} Habis
-                </span>
-            @endif
+        <div class="flex items-center gap-3 shrink-0">
             @if($hasActiveFilter)
-                <a href="{{ route('products.index') }}#katalog"
-                   class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full border border-gray-200 text-gray-600 hover:bg-green-50 hover:text-green-700 font-medium transition">
+                <a href="{{ route('home') }}#katalog"
+                   class="inline-flex items-center gap-1 px-3.5 py-2 rounded-xl border border-gray-200 bg-white text-xs sm:text-sm text-gray-600 hover:bg-green-50 hover:text-green-700 font-medium transition">
                     Reset Filter &times;
                 </a>
             @endif
-        </div>
-
-        <div class="flex flex-wrap items-center justify-between lg:justify-end gap-3">
-            <span class="text-xs sm:text-sm text-gray-500">
-                Menampilkan <strong class="text-gray-900">{{ $products->count() }}</strong> produk
-            </span>
-
-            <div class="inline-flex items-center p-1 bg-gray-100 rounded-xl border border-gray-200" role="group" aria-label="Pilih tampilan katalog">
-                <button type="button" data-view-toggle="grid"
-                        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-white text-green-700 shadow-sm cursor-pointer">
-                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                        <rect width="7" height="7" x="3" y="3" rx="1"/>
-                        <rect width="7" height="7" x="14" y="3" rx="1"/>
-                        <rect width="7" height="7" x="14" y="14" rx="1"/>
-                        <rect width="7" height="7" x="3" y="14" rx="1"/>
-                    </svg>
-                    Kartu
-                </button>
-                <button type="button" data-view-toggle="table"
-                        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition text-gray-600 hover:text-gray-900 cursor-pointer">
-                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-                        <path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>
-                    </svg>
-                    Tabel
-                </button>
-            </div>
-
             @if(auth()->check() && auth()->user()->isAdmin())
                 <a href="{{ route('products.create') }}"
-                   class="inline-flex items-center gap-1.5 bg-gradient-to-b from-green-600 to-green-700 hover:from-green-700 hover:to-green-800 text-white text-sm font-semibold rounded-xl px-4 py-2 shadow-sm transition">
-                    + Tambah
+                   class="inline-flex items-center gap-1.5 bg-gradient-to-b from-green-600 to-green-700 hover:from-green-700 hover:to-green-800 text-white text-xs sm:text-sm font-semibold rounded-xl px-4 py-2 shadow-sm transition">
+                    + Tambah Produk
                 </a>
             @endif
+            <a href="{{ route('fruits.index') }}"
+               class="inline-flex items-center gap-1 text-sm font-semibold text-green-600 hover:text-green-700 transition">
+                Lihat Semua &rarr;
+            </a>
         </div>
     </div>
 
     @if($products->isNotEmpty())
-        {{-- Product Card Grid (2-col on mobile, 3-col on desktop) --}}
-        <div id="products-grid" class="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
+        {{-- Compact Product Card Grid (2-col on mobile, 3-col on desktop) --}}
+        <div id="products-grid" class="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-5">
             @foreach($products as $product)
-                @include('partials.product-card', ['product' => $product])
+                @include('partials.product-card', ['product' => $product, 'compact' => true])
             @endforeach
-        </div>
-
-        {{-- Table View --}}
-        <div id="products-table-wrap" class="hidden bg-white border border-gray-200 rounded-2xl shadow-sm overflow-hidden">
-            <div class="overflow-x-auto">
-                <table class="w-full text-left border-collapse">
-                    <thead>
-                        <tr class="bg-green-50 border-b border-gray-200 text-xs font-semibold uppercase tracking-wider text-green-800">
-                            <th class="px-5 py-3.5 w-14">No</th>
-                            <th class="px-5 py-3.5">Produk</th>
-                            <th class="px-5 py-3.5">Kategori</th>
-                            <th class="px-5 py-3.5">Harga</th>
-                            <th class="px-5 py-3.5">Stok</th>
-                            <th class="px-5 py-3.5 text-right">Aksi</th>
-                        </tr>
-                    </thead>
-                    <tbody class="divide-y divide-gray-200">
-                        @foreach($products as $product)
-                            <tr class="hover:bg-green-50/40 transition">
-                                <td class="px-5 py-4 text-sm text-gray-500">{{ $loop->iteration }}</td>
-                                <td class="px-5 py-4">
-                                    <div class="flex items-center gap-3.5">
-                                        <div class="w-16 h-12 rounded-xl overflow-hidden bg-gray-100 shrink-0">
-                                            @if($product->image)
-                                                <img src="{{ asset('storage/' . $product->image) }}"
-                                                     alt="{{ $product->name }}"
-                                                     class="w-full h-full object-cover">
-                                            @else
-                                                <div class="w-full h-full flex items-center justify-center text-green-600/50">
-                                                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                                        <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
-                                                        <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
-                                                    </svg>
-                                                </div>
-                                            @endif
-                                        </div>
-                                        <div class="min-w-0">
-                                            <p class="font-semibold text-gray-900">{{ $product->name }}</p>
-                                            @if($product->description)
-                                                <p class="text-xs text-gray-500 truncate max-w-xs">{{ $product->description }}</p>
-                                            @endif
-                                        </div>
-                                    </div>
-                                </td>
-                                <td class="px-5 py-4">
-                                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-green-50 text-green-700">
-                                        {{ $product->category->name }}
-                                    </span>
-                                </td>
-                                <td class="px-5 py-4 text-sm font-bold text-gray-900 whitespace-nowrap">
-                                    Rp {{ number_format($product->price, 0, ',', '.') }}
-                                </td>
-                                <td class="px-5 py-4 whitespace-nowrap">
-                                    @if($product->stock === 0)
-                                        <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-red-100 text-red-700">
-                                            Habis
-                                        </span>
-                                    @elseif($product->stock <= 10)
-                                        <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-800">
-                                            Sisa {{ $product->stock }}
-                                        </span>
-                                    @else
-                                        <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-gray-100 text-gray-600">
-                                            Stok {{ $product->stock }}
-                                        </span>
-                                    @endif
-                                </td>
-                                <td class="px-5 py-4 text-right whitespace-nowrap">
-                                    @if(auth()->check() && auth()->user()->isAdmin())
-                                        <div class="inline-flex items-center gap-2">
-                                            <a href="{{ route('products.edit', $product->id) }}"
-                                               class="bg-white hover:bg-green-50 text-gray-800 border border-gray-200 text-sm font-medium rounded-xl px-4 py-2 transition">
-                                                Edit
-                                            </a>
-                                            <form action="{{ route('products.destroy', $product->id) }}" method="POST" class="inline">
-                                                @csrf
-                                                @method('DELETE')
-                                                <button type="submit"
-                                                        onclick="return confirm('Yakin ingin menghapus produk {{ $product->name }}?')"
-                                                        class="bg-red-600 hover:bg-red-700 text-white text-sm font-semibold rounded-xl px-4 py-2 transition cursor-pointer">
-                                                    Hapus
-                                                </button>
-                                            </form>
-                                        </div>
-                                    @elseif($product->stock > 0)
-                                        <form action="{{ route('cart.store') }}" method="POST" class="inline">
-                                            @csrf
-                                            <input type="hidden" name="product_id" value="{{ $product->id }}">
-                                            <button type="submit"
-                                                    class="bg-gradient-to-b from-green-600 to-green-700 hover:from-green-700 hover:to-green-800 text-white text-sm font-semibold rounded-xl px-4 py-2 shadow-sm transition cursor-pointer">
-                                                + Keranjang
-                                            </button>
-                                        </form>
-                                    @else
-                                        <span class="text-xs font-medium text-gray-400">Habis</span>
-                                    @endif
-                                </td>
-                            </tr>
-                        @endforeach
-                    </tbody>
-                </table>
-            </div>
         </div>
     @else
         {{-- Empty State --}}
@@ -435,7 +264,7 @@
                     Coba ubah kata kunci pencarian, kategori, atau filter stok yang sedang aktif.
                 </p>
                 <div class="mt-6">
-                    <a href="{{ route('products.index') }}#katalog"
+                    <a href="{{ route('home') }}#katalog"
                        class="inline-flex items-center justify-center bg-white hover:bg-green-50 text-gray-800 border border-gray-200 font-medium rounded-xl px-5 py-2.5 text-sm transition">
                         Reset Filter
                     </a>
@@ -535,31 +364,3 @@
     </section>
 @endif
 @endsection
-
-@push('scripts')
-<script>
-    (function () {
-        const viewBtns = document.querySelectorAll('[data-view-toggle]');
-        const gridEl = document.getElementById('products-grid');
-        const tableWrapEl = document.getElementById('products-table-wrap');
-
-        if (!gridEl || !tableWrapEl) return;
-
-        viewBtns.forEach(function (btn) {
-            btn.addEventListener('click', function () {
-                const view = btn.dataset.viewToggle;
-                viewBtns.forEach(function (b) {
-                    const isActive = b === btn;
-                    b.classList.toggle('bg-white', isActive);
-                    b.classList.toggle('text-green-700', isActive);
-                    b.classList.toggle('shadow-sm', isActive);
-                    b.classList.toggle('text-gray-600', !isActive);
-                    b.classList.toggle('hover:text-gray-900', !isActive);
-                });
-                gridEl.classList.toggle('hidden', view !== 'grid');
-                tableWrapEl.classList.toggle('hidden', view !== 'table');
-            });
-        });
-    })();
-</script>
-@endpush

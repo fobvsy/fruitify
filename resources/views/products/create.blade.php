@@ -1,15 +1,15 @@
-@extends('layouts.app')
+@extends('layouts.admin')
 
-@section('title', 'Tambah Produk Buah — Fruitify')
+@section('title', 'Tambah Produk Buah — Admin Fruitify')
 
 @section('content')
 <div class="max-w-3xl mx-auto">
-    <a href="{{ route('products.index') }}"
+    <a href="{{ route('admin.products.index') }}"
        class="inline-flex items-center gap-1.5 text-sm font-medium text-gray-500 hover:text-green-600 transition mb-4">
         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="m15 18-6-6 6-6"/>
         </svg>
-        Kembali ke Katalog Buah
+        Kembali ke Daftar Produk
     </a>
 
     <div class="mb-6">
@@ -127,7 +127,7 @@
             </div>
 
             <div class="pt-4 border-t border-gray-100 flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-3">
-                <a href="{{ route('products.index') }}"
+                <a href="{{ route('admin.products.index') }}"
                    class="text-center bg-white hover:bg-green-50 text-gray-800 border border-gray-200 font-medium rounded-xl px-5 py-2.5 transition">
                     Batal
                 </a>

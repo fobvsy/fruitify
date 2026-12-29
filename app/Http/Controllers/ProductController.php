@@ -27,6 +27,11 @@ class ProductController extends Controller
         return view('products.catalog', $this->getCatalogData($request));
     }
 
+    public function adminIndex(Request $request)
+    {
+        return view('admin.products.index', $this->getCatalogData($request));
+    }
+
     private function getCatalogData(Request $request): array
     {
         $query = Product::with('category');
@@ -125,7 +130,7 @@ class ProductController extends Controller
 
         Product::create($data);
 
-        return redirect()->route('products.index')
+        return redirect()->route('admin.products.index')
             ->with('success', 'Produk berhasil ditambahkan.');
     }
 
@@ -159,7 +164,7 @@ class ProductController extends Controller
 
         $product->update($data);
 
-        return redirect()->route('products.index')
+        return redirect()->route('admin.products.index')
             ->with('success', 'Produk berhasil diperbarui.');
     }
 
@@ -171,7 +176,7 @@ class ProductController extends Controller
 
         $product->delete();
 
-        return redirect()->route('products.index')
+        return redirect()->route('admin.products.index')
             ->with('success', 'Produk berhasil dihapus.');
     }
 }

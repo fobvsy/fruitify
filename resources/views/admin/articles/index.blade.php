@@ -94,24 +94,34 @@
 
 @if($articles->isNotEmpty())
     <div class="bg-white border border-gray-200 rounded-2xl shadow-sm overflow-hidden">
+        <div class="px-5 py-4 border-b border-gray-200 flex items-center justify-between gap-3">
+            <span class="font-heading text-base font-semibold text-gray-900">Daftar Artikel Edukasi</span>
+            <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-green-50 text-green-700">
+                {{ $articles->total() }} artikel
+            </span>
+        </div>
+
         <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse">
                 <thead>
                     <tr class="bg-green-50 border-b border-gray-200 text-xs font-semibold uppercase tracking-wider text-green-800">
-                        <th class="px-5 py-3.5">Artikel</th>
-                        <th class="px-5 py-3.5">Topik</th>
-                        <th class="px-5 py-3.5">Buah Terkait</th>
-                        <th class="px-5 py-3.5">Status</th>
-                        <th class="px-5 py-3.5 whitespace-nowrap">Terbit</th>
-                        <th class="px-5 py-3.5 text-right">Aksi</th>
+                        <th class="px-4 py-3.5 w-12">No</th>
+                        <th class="px-4 py-3.5">Artikel</th>
+                        <th class="px-4 py-3.5 whitespace-nowrap">Topik</th>
+                        <th class="px-4 py-3.5 whitespace-nowrap">Buah Terkait</th>
+                        <th class="px-4 py-3.5 whitespace-nowrap">Status</th>
+                        <th class="px-4 py-3.5 text-right whitespace-nowrap">Aksi</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-gray-200">
                     @foreach($articles as $article)
                         <tr class="hover:bg-green-50/40 transition">
-                            <td class="px-5 py-4">
-                                <div class="flex items-center gap-3.5 min-w-[240px]">
-                                    <div class="w-16 h-12 rounded-xl overflow-hidden bg-gray-100 shrink-0">
+                            <td class="px-4 py-3.5 text-sm text-gray-500">
+                                {{ $articles->firstItem() + $loop->index }}
+                            </td>
+                            <td class="px-4 py-3.5">
+                                <div class="flex items-center gap-3 min-w-[220px] max-w-md">
+                                    <div class="w-14 h-11 rounded-xl overflow-hidden bg-gray-100 border border-gray-200/70 shrink-0">
                                         @if($article->thumbnail)
                                             <img src="{{ asset('storage/' . $article->thumbnail) }}"
                                                  alt="{{ $article->title }}"
@@ -125,50 +135,50 @@
                                         @endif
                                     </div>
                                     <div class="min-w-0">
-                                        <p class="font-semibold text-gray-900 line-clamp-1">{{ $article->title }}</p>
-                                        <p class="text-xs text-gray-500 line-clamp-1 mt-0.5">{{ $article->summary_excerpt }}</p>
+                                        <a href="{{ route('admin.articles.edit', $article) }}"
+                                           class="block text-sm font-semibold text-gray-900 hover:text-green-600 line-clamp-1 transition"
+                                           title="{{ $article->title }}">
+                                            {{ $article->title }}
+                                        </a>
+                                        <p class="text-xs text-gray-500 mt-0.5 truncate">
+                                            {{ $article->display_date }} &middot; {{ $article->read_time_minutes }} mnt baca
+                                        </p>
                                     </div>
                                 </div>
                             </td>
-                            <td class="px-5 py-4 whitespace-nowrap">
-                                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-green-50 text-green-700">
+                            <td class="px-4 py-3.5 whitespace-nowrap">
+                                <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-green-50 text-green-700">
                                     {{ $article->topic }}
                                 </span>
                             </td>
-                            <td class="px-5 py-4">
+                            <td class="px-4 py-3.5 whitespace-nowrap">
                                 @if($article->products->isNotEmpty())
-                                    <div class="flex flex-wrap gap-1 max-w-[200px]">
-                                        @foreach($article->products->take(2) as $product)
-                                            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-orange-50 text-orange-600">
-                                                {{ \Illuminate\Support\Str::limit($product->name, 18) }}
-                                            </span>
-                                        @endforeach
-                                        @if($article->products->count() > 2)
-                                            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-gray-100 text-gray-600">
-                                                +{{ $article->products->count() - 2 }}
-                                            </span>
-                                        @endif
-                                    </div>
+                                    <span title="{{ $article->products->pluck('name')->join(', ') }}"
+                                          class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-orange-50 text-orange-600 cursor-help">
+                                        {{ $article->products->count() }} buah
+                                    </span>
                                 @else
-                                    <span class="text-xs text-gray-400">Belum ditautkan</span>
+                                    <span class="text-xs text-gray-400">Belum ada</span>
                                 @endif
                             </td>
-                            <td class="px-5 py-4 whitespace-nowrap">
+                            <td class="px-4 py-3.5 whitespace-nowrap">
                                 <span class="{{ $article->status_badge_class }} px-2.5 py-1 rounded-full text-xs font-semibold">
                                     {{ $article->status_label }}
                                 </span>
                             </td>
-                            <td class="px-5 py-4 text-xs text-gray-500 whitespace-nowrap">
-                                {{ $article->display_date }}
-                            </td>
-                            <td class="px-5 py-4 text-right whitespace-nowrap">
-                                <div class="inline-flex items-center gap-2">
+                            <td class="px-4 py-3.5 text-right whitespace-nowrap">
+                                <div class="inline-flex items-center justify-end gap-1.5">
                                     <a href="{{ route('articles.show', $article->slug) }}" target="_blank"
-                                       class="bg-white hover:bg-gray-100 text-gray-700 border border-gray-200 text-xs font-medium rounded-xl px-3 py-2 transition">
-                                        Pratinjau
+                                       title="Pratinjau artikel"
+                                       aria-label="Pratinjau {{ $article->title }}"
+                                       class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-white hover:bg-gray-100 text-gray-600 hover:text-gray-900 border border-gray-200 transition">
+                                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/>
+                                            <circle cx="12" cy="12" r="3"/>
+                                        </svg>
                                     </a>
                                     <a href="{{ route('admin.articles.edit', $article) }}"
-                                       class="bg-white hover:bg-green-50 text-gray-800 border border-gray-200 text-xs font-medium rounded-xl px-3.5 py-2 transition">
+                                       class="bg-white hover:bg-green-50 text-gray-800 border border-gray-200 text-xs font-medium rounded-xl px-3 py-1.5 transition">
                                         Edit
                                     </a>
                                     <form action="{{ route('admin.articles.destroy', $article) }}" method="POST" class="inline">
@@ -176,7 +186,7 @@
                                         @method('DELETE')
                                         <button type="submit"
                                                 onclick="return confirm('Yakin ingin menghapus artikel {{ addslashes($article->title) }}?')"
-                                                class="bg-red-600 hover:bg-red-700 text-white text-xs font-semibold rounded-xl px-3.5 py-2 transition cursor-pointer">
+                                                class="bg-red-600 hover:bg-red-700 text-white text-xs font-semibold rounded-xl px-3 py-1.5 transition cursor-pointer">
                                             Hapus
                                         </button>
                                     </form>
