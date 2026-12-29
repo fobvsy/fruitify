@@ -71,30 +71,62 @@
                             <span class="text-xs font-normal text-gray-500">· Stok {{ $featuredProduct->stock }}</span>
                         </p>
                     </div>
-                    <a href="{{ route('products.edit', $featuredProduct->id) }}"
-                       title="Edit {{ $featuredProduct->name }}"
-                       aria-label="Edit {{ $featuredProduct->name }}"
-                       class="w-10 h-10 rounded-xl bg-gradient-to-b from-green-600 to-green-700 hover:from-green-700 hover:to-green-800 text-white flex items-center justify-center shadow-sm transition shrink-0">
-                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/>
-                            <path d="m15 5 4 4"/>
-                        </svg>
-                    </a>
+                    @if(auth()->check() && auth()->user()->isAdmin())
+                        <a href="{{ route('products.edit', $featuredProduct->id) }}"
+                           title="Edit {{ $featuredProduct->name }}"
+                           aria-label="Edit {{ $featuredProduct->name }}"
+                           class="w-10 h-10 rounded-xl bg-gradient-to-b from-green-600 to-green-700 hover:from-green-700 hover:to-green-800 text-white flex items-center justify-center shadow-sm transition shrink-0">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/>
+                                <path d="m15 5 4 4"/>
+                            </svg>
+                        </a>
+                    @elseif($featuredProduct->stock > 0)
+                        @auth
+                            <form action="{{ route('cart.store') }}" method="POST" class="shrink-0">
+                                @csrf
+                                <input type="hidden" name="product_id" value="{{ $featuredProduct->id }}">
+                                <button type="submit"
+                                        title="Tambah {{ $featuredProduct->name }} ke keranjang"
+                                        aria-label="Tambah {{ $featuredProduct->name }} ke keranjang"
+                                        class="w-10 h-10 rounded-xl bg-gradient-to-b from-green-600 to-green-700 hover:from-green-700 hover:to-green-800 text-white flex items-center justify-center shadow-sm transition cursor-pointer">
+                                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <circle cx="8" cy="21" r="1"/>
+                                        <circle cx="19" cy="21" r="1"/>
+                                        <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>
+                                    </svg>
+                                </button>
+                            </form>
+                        @else
+                            <a href="{{ route('login') }}"
+                               title="Masuk untuk membeli {{ $featuredProduct->name }}"
+                               aria-label="Masuk untuk membeli {{ $featuredProduct->name }}"
+                               class="w-10 h-10 rounded-xl bg-gradient-to-b from-green-600 to-green-700 hover:from-green-700 hover:to-green-800 text-white flex items-center justify-center shadow-sm transition shrink-0">
+                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <circle cx="8" cy="21" r="1"/>
+                                    <circle cx="19" cy="21" r="1"/>
+                                    <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>
+                                </svg>
+                            </a>
+                        @endauth
+                    @endif
                 </div>
             @else
                 <div class="relative z-10 w-full max-w-sm bg-white rounded-2xl p-4 shadow-xl border border-gray-100 flex items-center justify-between gap-4">
                     <div>
                         <p class="text-[11px] font-semibold text-orange-500 uppercase tracking-wide">Hemat Mahasiswa</p>
-                        <p class="font-heading text-sm font-bold text-gray-900 mt-0.5">Mulai isi katalog buah segarmu</p>
-                        <p class="text-xs text-gray-500 mt-0.5">Unggah foto agar tampil di sini.</p>
+                        <p class="font-heading text-sm font-bold text-gray-900 mt-0.5">Katalog buah segar segera hadir</p>
+                        <p class="text-xs text-gray-500 mt-0.5">Segar setiap hari untuk lingkungan kampus.</p>
                     </div>
-                    <a href="{{ $categories->isEmpty() ? route('categories.create') : route('products.create') }}"
-                       aria-label="Tambah data pertama"
-                       class="w-10 h-10 rounded-xl bg-gradient-to-b from-green-600 to-green-700 hover:from-green-700 hover:to-green-800 text-white flex items-center justify-center shadow-sm transition shrink-0">
-                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
-                            <path d="M12 5v14M5 12h14"/>
-                        </svg>
-                    </a>
+                    @if(auth()->check() && auth()->user()->isAdmin())
+                        <a href="{{ $categories->isEmpty() ? route('categories.create') : route('products.create') }}"
+                           aria-label="Tambah data pertama"
+                           class="w-10 h-10 rounded-xl bg-gradient-to-b from-green-600 to-green-700 hover:from-green-700 hover:to-green-800 text-white flex items-center justify-center shadow-sm transition shrink-0">
+                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+                                <path d="M12 5v14M5 12h14"/>
+                            </svg>
+                        </a>
+                    @endif
                 </div>
             @endif
         </div>
@@ -160,48 +192,48 @@
 @endsection
 
 @section('content')
-{{-- 4-Column Feature Cards --}}
-<section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-14">
-    <div class="bg-white border border-gray-200 rounded-2xl p-5 shadow-sm">
-        <span class="w-10 h-10 rounded-xl bg-green-50 text-green-600 flex items-center justify-center mb-3.5">
-            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+{{-- 4-Column Feature Cards (Compact 2x2 on mobile) --}}
+<section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 mb-10 sm:mb-14">
+    <div class="bg-white border border-gray-200 rounded-2xl p-3.5 sm:p-5 shadow-sm">
+        <span class="w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-green-50 text-green-600 flex items-center justify-center mb-2.5 sm:mb-3.5">
+            <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/>
                 <path d="m9 12 2 2 4-4"/>
             </svg>
         </span>
-        <h3 class="text-base font-semibold text-gray-900">Jaminan Segar Harian</h3>
-        <p class="mt-1 text-sm text-gray-600 leading-relaxed">Buah dipilih langsung agar kualitas rasa dan tekstur tetap terjaga.</p>
+        <h3 class="text-sm sm:text-base font-semibold text-gray-900 leading-snug">Jaminan Segar Harian</h3>
+        <p class="mt-1 text-xs sm:text-sm text-gray-600 leading-snug sm:leading-relaxed line-clamp-2 sm:line-clamp-none">Buah dipilih langsung agar kualitas rasa dan tekstur tetap terjaga.</p>
     </div>
 
-    <div class="bg-white border border-gray-200 rounded-2xl p-5 shadow-sm">
-        <span class="w-10 h-10 rounded-xl bg-green-50 text-green-600 flex items-center justify-center mb-3.5">
-            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <div class="bg-white border border-gray-200 rounded-2xl p-3.5 sm:p-5 shadow-sm">
+        <span class="w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-green-50 text-green-600 flex items-center justify-center mb-2.5 sm:mb-3.5">
+            <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
             </svg>
         </span>
-        <h3 class="text-base font-semibold text-gray-900">Harga Ramah Mahasiswa</h3>
-        <p class="mt-1 text-sm text-gray-600 leading-relaxed">Daftar harga jelas dan bersahabat untuk kebutuhan harian di kampus.</p>
+        <h3 class="text-sm sm:text-base font-semibold text-gray-900 leading-snug">Harga Ramah Mahasiswa</h3>
+        <p class="mt-1 text-xs sm:text-sm text-gray-600 leading-snug sm:leading-relaxed line-clamp-2 sm:line-clamp-none">Daftar harga jelas dan bersahabat untuk kebutuhan harian di kampus.</p>
     </div>
 
-    <div class="bg-white border border-gray-200 rounded-2xl p-5 shadow-sm">
-        <span class="w-10 h-10 rounded-xl bg-green-50 text-green-600 flex items-center justify-center mb-3.5">
-            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <div class="bg-white border border-gray-200 rounded-2xl p-3.5 sm:p-5 shadow-sm">
+        <span class="w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-green-50 text-green-600 flex items-center justify-center mb-2.5 sm:mb-3.5">
+            <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
             </svg>
         </span>
-        <h3 class="text-base font-semibold text-gray-900">Kategori Terorganisir</h3>
-        <p class="mt-1 text-sm text-gray-600 leading-relaxed">Filter buah tropis, lokal, atau pilihan favorit hanya dalam satu klik.</p>
+        <h3 class="text-sm sm:text-base font-semibold text-gray-900 leading-snug">Kategori Terorganisir</h3>
+        <p class="mt-1 text-xs sm:text-sm text-gray-600 leading-snug sm:leading-relaxed line-clamp-2 sm:line-clamp-none">Filter buah tropis, lokal, atau pilihan favorit hanya dalam satu klik.</p>
     </div>
 
-    <div class="bg-white border border-gray-200 rounded-2xl p-5 shadow-sm">
-        <span class="w-10 h-10 rounded-xl bg-green-50 text-green-600 flex items-center justify-center mb-3.5">
-            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <div class="bg-white border border-gray-200 rounded-2xl p-3.5 sm:p-5 shadow-sm">
+        <span class="w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-green-50 text-green-600 flex items-center justify-center mb-2.5 sm:mb-3.5">
+            <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M3 3v18h18"/>
                 <path d="m19 9-5 5-4-4-3 3"/>
             </svg>
         </span>
-        <h3 class="text-base font-semibold text-gray-900">Stok Selalu Terpantau</h3>
-        <p class="mt-1 text-sm text-gray-600 leading-relaxed">Indikator otomatis untuk stok tersedia, menipis, maupun habis.</p>
+        <h3 class="text-sm sm:text-base font-semibold text-gray-900 leading-snug">Stok Selalu Terpantau</h3>
+        <p class="mt-1 text-xs sm:text-sm text-gray-600 leading-snug sm:leading-relaxed line-clamp-2 sm:line-clamp-none">Indikator otomatis untuk stok tersedia, menipis, maupun habis.</p>
     </div>
 </section>
 
@@ -269,108 +301,20 @@
                 </button>
             </div>
 
-            <a href="{{ route('products.create') }}"
-               class="inline-flex items-center gap-1.5 bg-gradient-to-b from-green-600 to-green-700 hover:from-green-700 hover:to-green-800 text-white text-sm font-semibold rounded-xl px-4 py-2 shadow-sm transition">
-                + Tambah
-            </a>
+            @if(auth()->check() && auth()->user()->isAdmin())
+                <a href="{{ route('products.create') }}"
+                   class="inline-flex items-center gap-1.5 bg-gradient-to-b from-green-600 to-green-700 hover:from-green-700 hover:to-green-800 text-white text-sm font-semibold rounded-xl px-4 py-2 shadow-sm transition">
+                    + Tambah
+                </a>
+            @endif
         </div>
     </div>
 
     @if($products->isNotEmpty())
-        {{-- 3-Column Nested Product Card Grid (DESIGN.md Section 4.5 & 5.C) --}}
-        <div id="products-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {{-- Product Card Grid (2-col on mobile, 3-col on desktop) --}}
+        <div id="products-grid" class="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
             @foreach($products as $product)
-                <article class="bg-white border border-gray-200 rounded-2xl p-3.5 shadow-sm hover:shadow-md transition flex flex-col">
-
-                    {{-- Nested Image Frame --}}
-                    <div class="relative bg-gray-100 rounded-xl overflow-hidden aspect-[4/3] mb-4">
-                        @if($product->image)
-                            <img src="{{ asset('storage/' . $product->image) }}"
-                                 alt="{{ $product->name }}"
-                                 class="w-full h-full object-cover">
-                        @else
-                            <div class="w-full h-full flex flex-col items-center justify-center text-green-600/45 gap-1.5">
-                                <svg class="w-11 h-11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
-                                    <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
-                                </svg>
-                                <span class="text-xs font-medium text-gray-500">Belum ada foto</span>
-                            </div>
-                        @endif
-
-                        {{-- Floating Pill Badge (Top-Left) --}}
-                        <span class="absolute top-3 left-3 bg-white/95 backdrop-blur px-3 py-1 rounded-full text-xs font-semibold text-green-700 shadow-sm">
-                            {{ $product->category->name }}
-                        </span>
-
-                        {{-- Alert Stock Badge (Top-Right when low or out) --}}
-                        @if($product->stock === 0)
-                            <span class="absolute top-3 right-3 bg-red-600 text-white px-2.5 py-1 rounded-full text-xs font-semibold shadow-sm">
-                                Habis
-                            </span>
-                        @elseif($product->stock <= 10)
-                            <span class="absolute top-3 right-3 bg-orange-500 text-white px-2.5 py-1 rounded-full text-xs font-semibold shadow-sm">
-                                Sisa {{ $product->stock }}
-                            </span>
-                        @endif
-                    </div>
-
-                    {{-- Info & Quick-Action Row --}}
-                    <div class="px-1 flex items-end justify-between gap-3">
-                        <div class="min-w-0">
-                            <h3 class="text-lg font-semibold text-gray-900 leading-snug truncate">
-                                {{ $product->name }}
-                            </h3>
-                            <p class="mt-0.5 text-lg font-bold text-gray-900">
-                                Rp {{ number_format($product->price, 0, ',', '.') }}
-                            </p>
-                            <p class="mt-0.5 text-xs text-gray-500">
-                                @if($product->stock === 0)
-                                    Stok habis
-                                @elseif($product->stock <= 10)
-                                    Stok menipis · {{ $product->stock }} tersisa
-                                @else
-                                    Stok tersedia · {{ $product->stock }} unit
-                                @endif
-                            </p>
-                        </div>
-
-                        <a href="{{ route('products.edit', $product->id) }}"
-                           title="Edit {{ $product->name }}"
-                           aria-label="Edit {{ $product->name }}"
-                           class="w-10 h-10 rounded-xl bg-gradient-to-b from-green-600 to-green-700 hover:from-green-700 hover:to-green-800 text-white flex items-center justify-center shadow-sm transition shrink-0">
-                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/>
-                                <path d="m15 5 4 4"/>
-                            </svg>
-                        </a>
-                    </div>
-
-                    @if($product->description)
-                        <p class="px-1 mt-2.5 text-sm text-gray-600 leading-relaxed line-clamp-2">
-                            {{ $product->description }}
-                        </p>
-                    @endif
-
-                    {{-- CRUD Actions Footer --}}
-                    <div class="mt-auto pt-4">
-                        <div class="pt-3 border-t border-gray-100 px-1 flex items-center gap-2">
-                            <a href="{{ route('products.edit', $product->id) }}"
-                               class="flex-1 text-center bg-white hover:bg-green-50 text-gray-800 border border-gray-200 text-sm font-medium rounded-xl px-4 py-2 transition">
-                                Edit
-                            </a>
-                            <form action="{{ route('products.destroy', $product->id) }}" method="POST" class="shrink-0">
-                                @csrf
-                                @method('DELETE')
-                                <button type="submit"
-                                        onclick="return confirm('Yakin ingin menghapus produk {{ $product->name }}?')"
-                                        class="bg-red-600 hover:bg-red-700 text-white text-sm font-semibold rounded-xl px-4 py-2 transition cursor-pointer">
-                                    Hapus
-                                </button>
-                            </form>
-                        </div>
-                    </div>
-                </article>
+                @include('partials.product-card', ['product' => $product])
             @endforeach
         </div>
 
@@ -440,21 +384,34 @@
                                     @endif
                                 </td>
                                 <td class="px-5 py-4 text-right whitespace-nowrap">
-                                    <div class="inline-flex items-center gap-2">
-                                        <a href="{{ route('products.edit', $product->id) }}"
-                                           class="bg-white hover:bg-green-50 text-gray-800 border border-gray-200 text-sm font-medium rounded-xl px-4 py-2 transition">
-                                            Edit
-                                        </a>
-                                        <form action="{{ route('products.destroy', $product->id) }}" method="POST" class="inline">
+                                    @if(auth()->check() && auth()->user()->isAdmin())
+                                        <div class="inline-flex items-center gap-2">
+                                            <a href="{{ route('products.edit', $product->id) }}"
+                                               class="bg-white hover:bg-green-50 text-gray-800 border border-gray-200 text-sm font-medium rounded-xl px-4 py-2 transition">
+                                                Edit
+                                            </a>
+                                            <form action="{{ route('products.destroy', $product->id) }}" method="POST" class="inline">
+                                                @csrf
+                                                @method('DELETE')
+                                                <button type="submit"
+                                                        onclick="return confirm('Yakin ingin menghapus produk {{ $product->name }}?')"
+                                                        class="bg-red-600 hover:bg-red-700 text-white text-sm font-semibold rounded-xl px-4 py-2 transition cursor-pointer">
+                                                    Hapus
+                                                </button>
+                                            </form>
+                                        </div>
+                                    @elseif($product->stock > 0)
+                                        <form action="{{ route('cart.store') }}" method="POST" class="inline">
                                             @csrf
-                                            @method('DELETE')
+                                            <input type="hidden" name="product_id" value="{{ $product->id }}">
                                             <button type="submit"
-                                                    onclick="return confirm('Yakin ingin menghapus produk {{ $product->name }}?')"
-                                                    class="bg-red-600 hover:bg-red-700 text-white text-sm font-semibold rounded-xl px-4 py-2 transition cursor-pointer">
-                                                Hapus
+                                                    class="bg-gradient-to-b from-green-600 to-green-700 hover:from-green-700 hover:to-green-800 text-white text-sm font-semibold rounded-xl px-4 py-2 shadow-sm transition cursor-pointer">
+                                                + Keranjang
                                             </button>
                                         </form>
-                                    </div>
+                                    @else
+                                        <span class="text-xs font-medium text-gray-400">Habis</span>
+                                    @endif
                                 </td>
                             </tr>
                         @endforeach
@@ -483,7 +440,7 @@
                         Reset Filter
                     </a>
                 </div>
-            @elseif($categories->isEmpty())
+            @elseif(auth()->check() && auth()->user()->isAdmin() && $categories->isEmpty())
                 <h3 class="text-lg font-semibold text-gray-900">Belum ada produk buah</h3>
                 <p class="mt-1.5 text-sm text-gray-600 max-w-md mx-auto">
                     Buat kategori buah terlebih dahulu, lalu tambahkan produk buah segar ke katalog Fruitify.
@@ -498,7 +455,7 @@
                         Tambah Produk
                     </a>
                 </div>
-            @else
+            @elseif(auth()->check() && auth()->user()->isAdmin())
                 <h3 class="text-lg font-semibold text-gray-900">Belum ada produk buah</h3>
                 <p class="mt-1.5 text-sm text-gray-600 max-w-md mx-auto">
                     Tambahkan produk buah segar pertamamu lengkap dengan harga, stok, dan foto berkualitas.
@@ -513,6 +470,11 @@
                         Kelola Kategori
                     </a>
                 </div>
+            @else
+                <h3 class="text-lg font-semibold text-gray-900">Belum ada produk buah</h3>
+                <p class="mt-1.5 text-sm text-gray-600 max-w-md mx-auto">
+                    Katalog buah segar sedang disiapkan. Silakan kembali lagi sebentar lagi!
+                </p>
             @endif
         </div>
     @endif
