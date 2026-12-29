@@ -81,12 +81,6 @@
                 Masuk
             </button>
         </form>
-
-        <div class="mt-7 pt-5 border-t border-gray-100 text-xs text-gray-500 bg-green-50/70 rounded-2xl p-4 space-y-1">
-            <p class="font-semibold text-green-800">Akun Demo (setelah seeding):</p>
-            <p>Admin: <code class="font-mono text-gray-700">admin@fruitify.test</code> / <code class="font-mono text-gray-700">password</code></p>
-            <p>Mahasiswa: <code class="font-mono text-gray-700">mahasiswa@fruitify.test</code> / <code class="font-mono text-gray-700">password</code></p>
-        </div>
     </div>
 </div>
 @endsection
