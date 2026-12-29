@@ -25,12 +25,19 @@
 
 <div class="max-w-4xl mx-auto space-y-10">
     <section class="bg-white border border-gray-200 rounded-3xl p-8 sm:p-10 shadow-sm">
-        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-green-50 text-green-700 text-xs font-semibold mb-4">
-            Tentang Fruitify
-        </span>
-        <h1 class="text-3xl sm:text-4xl font-bold text-gray-900 tracking-tight leading-tight">
-            Buah segar berkualitas dengan harga ramah kantong mahasiswa.
-        </h1>
+        <div class="flex flex-col sm:flex-row sm:items-center gap-6">
+            <img src="{{ asset('images/fruitify-logo.png') }}"
+                 alt="Logo Fruitify"
+                 class="h-24 sm:h-28 w-auto object-contain shrink-0 self-start">
+            <div>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-green-50 text-green-700 text-xs font-semibold mb-3">
+                    Tentang Fruitify
+                </span>
+                <h1 class="text-3xl sm:text-4xl font-bold text-gray-900 tracking-tight leading-tight">
+                    Buah segar berkualitas dengan harga ramah kantong mahasiswa.
+                </h1>
+            </div>
+        </div>
         <p class="mt-4 text-base text-gray-600 leading-relaxed">
             <strong>Fruitify</strong> adalah aplikasi web penjualan buah berkualitas sekaligus media edukasi gizi praktis yang dirancang khusus untuk kebutuhan harian mahasiswa. Dibangun menggunakan Laravel, Tailwind CSS, dan standar desain <em>Fresh Orchard — Editorial Edition</em>.
         </p>

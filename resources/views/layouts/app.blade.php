@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', 'Fruitify — Platform Buah Segar & Edukasi')</title>
+    <link rel="icon" type="image/png" href="{{ asset('images/fruitify-icon.png') }}">
 
     {{-- Google Fonts: Plus Jakarta Sans (600, 700, 800) & Inter (400, 500, 600) --}}
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -71,11 +72,10 @@
                 {{-- Brand & Info --}}
                 <div class="md:col-span-5">
                     <a href="{{ route('products.index') }}" class="inline-flex items-center gap-2.5">
-                        <span class="flex items-center justify-center w-9 h-9 rounded-xl bg-green-600 text-white">
-                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
-                                <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
-                            </svg>
+                        <span class="flex items-center justify-center w-10 h-10 rounded-xl bg-white/95 p-1 shadow-sm shrink-0">
+                            <img src="{{ asset('images/fruitify-icon.png') }}"
+                                 alt="Logo Fruitify"
+                                 class="w-full h-full object-contain">
                         </span>
                         <span class="font-heading text-xl font-extrabold tracking-tight text-white">Fruitify</span>
                     </a>

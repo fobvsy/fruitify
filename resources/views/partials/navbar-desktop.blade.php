@@ -6,12 +6,9 @@
             {{-- Left: Brand + Desktop Menu --}}
             <div class="flex items-center gap-6 lg:gap-8 min-w-0">
                 <a href="{{ route('products.index') }}" class="flex items-center gap-2.5 group shrink-0">
-                    <span class="flex items-center justify-center w-9 h-9 rounded-xl bg-gradient-to-b from-green-600 to-green-700 text-white shadow-sm group-hover:from-green-700 group-hover:to-green-800 transition">
-                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
-                            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
-                        </svg>
-                    </span>
+                    <img src="{{ asset('images/fruitify-icon.png') }}"
+                         alt="Logo Fruitify"
+                         class="w-10 h-10 object-contain shrink-0 group-hover:scale-105 transition">
                     <span class="font-heading text-xl font-extrabold text-gray-900 tracking-tight">Fruitify</span>
                 </a>
 

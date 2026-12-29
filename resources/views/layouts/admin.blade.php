@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', 'Dashboard Admin — Fruitify')</title>
+    <link rel="icon" type="image/png" href="{{ asset('images/fruitify-icon.png') }}">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,12 +23,9 @@
                class="fixed lg:sticky top-0 left-0 z-50 h-screen w-64 bg-white border-r border-gray-200 flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-in-out shrink-0">
             <div class="h-16 px-5 border-b border-gray-100 flex items-center justify-between">
                 <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-2.5">
-                    <span class="flex items-center justify-center w-9 h-9 rounded-xl bg-gradient-to-b from-green-600 to-green-700 text-white shadow-sm">
-                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
-                            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
-                        </svg>
-                    </span>
+                    <img src="{{ asset('images/fruitify-icon.png') }}"
+                         alt="Logo Fruitify"
+                         class="w-10 h-10 object-contain shrink-0">
                     <div>
                         <span class="font-heading text-lg font-extrabold text-gray-900 tracking-tight block leading-none">Fruitify</span>
                         <span class="text-[11px] font-medium text-orange-500">Admin Panel</span>
@@ -138,7 +136,10 @@
                         <path d="M4 6h16M4 12h16M4 18h16"/>
                     </svg>
                 </button>
-                <span class="font-heading font-bold text-gray-900">Fruitify Admin</span>
+                <a href="{{ route('admin.dashboard') }}" class="inline-flex items-center gap-2">
+                    <img src="{{ asset('images/fruitify-icon.png') }}" alt="Logo Fruitify" class="w-8 h-8 object-contain">
+                    <span class="font-heading font-bold text-gray-900">Fruitify Admin</span>
+                </a>
                 <a href="{{ route('products.index') }}" class="text-xs font-semibold text-green-700">Katalog</a>
             </header>
 
