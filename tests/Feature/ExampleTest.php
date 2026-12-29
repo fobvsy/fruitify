@@ -18,5 +18,8 @@ class ExampleTest extends TestCase
 
         $response->assertRedirect(route('products.index'));
         $this->get(route('products.index'))->assertOk();
+        $this->get(route('fruits.index'))->assertOk();
+        $this->get(route('articles.index'))->assertOk();
+        $this->get(route('about'))->assertOk();
     }
 }

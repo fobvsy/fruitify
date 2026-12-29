@@ -19,19 +19,30 @@
     </a>
 </div>
 
-{{-- Status Filter Tabs --}}
-<div class="flex flex-wrap items-center gap-2 mb-6">
-    <a href="{{ route('orders.index') }}"
-       class="px-4 py-2 rounded-xl text-sm font-medium transition {{ ! $status ? 'bg-green-600 text-white shadow-sm' : 'bg-white border border-gray-200 text-gray-700 hover:bg-green-50' }}">
-        Semua
-    </a>
-    @foreach($statuses as $key => $label)
-        <a href="{{ route('orders.index', ['status' => $key]) }}"
-           class="px-4 py-2 rounded-xl text-sm font-medium transition {{ $status === $key ? 'bg-green-600 text-white shadow-sm' : 'bg-white border border-gray-200 text-gray-700 hover:bg-green-50' }}">
-            {{ $label }}
-        </a>
-    @endforeach
-</div>
+{{-- Status Filter Dropdown --}}
+<form action="{{ route('orders.index') }}" method="GET"
+      class="bg-white border border-gray-200 rounded-2xl p-3 shadow-sm mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+    <label for="status" class="text-sm font-medium text-gray-700 shrink-0">
+        Filter Status Riwayat
+    </label>
+    <div class="flex items-center gap-2 w-full sm:w-auto">
+        <select id="status" name="status" onchange="this.form.submit()"
+                class="flex-1 sm:w-64 bg-white border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-gray-700 focus:outline-none focus:ring-2 focus:ring-green-500 transition">
+            <option value="" {{ ! $status ? 'selected' : '' }}>Semua Status Pesanan</option>
+            @foreach($statuses as $key => $label)
+                <option value="{{ $key }}" {{ $status === $key ? 'selected' : '' }}>
+                    {{ $label }}
+                </option>
+            @endforeach
+        </select>
+        @if($status)
+            <a href="{{ route('orders.index') }}"
+               class="bg-white hover:bg-green-50 text-gray-600 border border-gray-200 text-sm font-medium rounded-xl px-3.5 py-2.5 transition shrink-0">
+                Reset
+            </a>
+        @endif
+    </div>
+</form>
 
 @if($orders->isNotEmpty())
     <div class="space-y-4">

@@ -11,6 +11,16 @@ class ProductController extends Controller
 {
     public function index(Request $request)
     {
+        return view('products.index', $this->getCatalogData($request));
+    }
+
+    public function catalog(Request $request)
+    {
+        return view('products.catalog', $this->getCatalogData($request));
+    }
+
+    private function getCatalogData(Request $request): array
+    {
         $query = Product::with('category');
 
         if ($search = trim((string) $request->query('q', ''))) {
@@ -72,13 +82,13 @@ class ProductController extends Controller
             || $request->filled('stock')
             || ($request->filled('sort') && $request->query('sort') !== 'latest');
 
-        return view('products.index', compact(
+        return compact(
             'products',
             'categories',
             'featuredProduct',
             'stats',
             'hasActiveFilter'
-        ));
+        );
     }
 
     public function create()

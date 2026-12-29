@@ -15,6 +15,9 @@ Route::get('/', function () {
 });
 
 Route::get('/products', [ProductController::class, 'index'])->name('products.index');
+Route::get('/buah', [ProductController::class, 'catalog'])->name('fruits.index');
+Route::view('/artikel', 'pages.artikel')->name('articles.index');
+Route::view('/tentang', 'pages.tentang')->name('about');
 
 // Authentication (Guest Only)
 Route::middleware('guest')->group(function () {
