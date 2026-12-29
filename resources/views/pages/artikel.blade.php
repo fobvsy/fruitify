@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Artikel Edukasi Buah — Fruitify')
+@section('title', 'Artikel Edukasi Buah | Fruitify')
 
 @section('content')
 @php

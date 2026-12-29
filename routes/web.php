@@ -1,22 +1,22 @@
 <?php
 
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
+use App\Http\Controllers\Admin\EducationArticleController as AdminEducationArticleController;
 use App\Http\Controllers\Admin\OrderController as AdminOrderController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\EducationArticleController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\ProductController;
 use Illuminate\Support\Facades\Route;
 
-// Public Landing & Catalog
-Route::get('/', function () {
-    return redirect()->route('products.index');
-});
-
+// Public Landing (Beranda) & Catalog
+Route::get('/', [ProductController::class, 'index'])->name('home');
 Route::get('/products', [ProductController::class, 'index'])->name('products.index');
 Route::get('/buah', [ProductController::class, 'catalog'])->name('fruits.index');
-Route::view('/artikel', 'pages.artikel')->name('articles.index');
+Route::get('/artikel', [EducationArticleController::class, 'index'])->name('articles.index');
+Route::get('/artikel/{educationArticle:slug}', [EducationArticleController::class, 'show'])->name('articles.show');
 Route::view('/tentang', 'pages.tentang')->name('about');
 
 // Authentication (Guest Only)
@@ -57,6 +57,8 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
 
     Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('/', [AdminDashboardController::class, 'index'])->name('dashboard');
+        Route::get('/products', [ProductController::class, 'adminIndex'])->name('products.index');
+        Route::resource('articles', AdminEducationArticleController::class)->except(['show']);
         Route::get('/orders', [AdminOrderController::class, 'index'])->name('orders.index');
         Route::get('/orders/{order}', [AdminOrderController::class, 'show'])->name('orders.show');
         Route::patch('/orders/{order}/status', [AdminOrderController::class, 'updateStatus'])->name('orders.update-status');

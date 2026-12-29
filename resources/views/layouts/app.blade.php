@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title', 'Fruitify — Platform Buah Segar & Edukasi')</title>
+    <title>@yield('title', 'Fruitify | Buah Segar & Edukasi Mahasiswa')</title>
+    <link rel="icon" type="image/png" href="{{ asset('images/fruitify-icon.png') }}">
 
     {{-- Google Fonts: Plus Jakarta Sans (600, 700, 800) & Inter (400, 500, 600) --}}
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -65,40 +66,40 @@
     </main>
 
     {{-- Dark Green Editorial Footer (DESIGN.md: bg-green-950) --}}
-    <footer id="about" class="bg-green-950 text-white mt-14 scroll-mt-20">
+    <footer class="bg-green-950 text-white mt-14">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
             <div class="grid grid-cols-1 md:grid-cols-12 gap-10">
                 {{-- Brand & Info --}}
                 <div class="md:col-span-5">
-                    <a href="{{ route('products.index') }}" class="inline-flex items-center gap-2.5">
-                        <span class="flex items-center justify-center w-9 h-9 rounded-xl bg-green-600 text-white">
-                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
-                                <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
-                            </svg>
+                    <a href="{{ route('home') }}" class="inline-flex items-center gap-2.5">
+                        <span class="flex items-center justify-center w-10 h-10 rounded-xl bg-white/95 p-1 shadow-sm shrink-0">
+                            <img src="{{ asset('images/fruitify-icon.png') }}"
+                                 alt="Logo Fruitify"
+                                 class="w-full h-full object-contain">
                         </span>
                         <span class="font-heading text-xl font-extrabold tracking-tight text-white">Fruitify</span>
                     </a>
                     <p class="mt-4 text-sm text-green-100/75 leading-relaxed max-w-sm">
                         Platform penjualan buah segar berkualitas dengan harga ramah kantong dan panduan gizi praktis bagi mahasiswa.
                     </p>
-                    <p class="mt-5 text-xs text-green-200/60">
-                        Fresh Orchard — Editorial Edition
-                    </p>
                 </div>
 
                 {{-- Links --}}
                 <div class="md:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-8">
                     <div>
-                        <h3 class="font-heading text-sm font-semibold text-white tracking-wide uppercase mb-4">Katalog</h3>
+                        <h3 class="font-heading text-sm font-semibold text-white tracking-wide uppercase mb-4">Navigasi</h3>
                         <ul class="space-y-2.5 text-sm text-green-100/75">
-                            <li><a href="{{ route('products.index') }}" class="hover:text-white transition">Semua Produk</a></li>
-                            <li><a href="{{ route('products.index', ['stock' => 'available']) }}#katalog" class="hover:text-white transition">Stok Tersedia</a></li>
-                            <li><a href="{{ route('products.index', ['sort' => 'price_asc']) }}#katalog" class="hover:text-white transition">Hemat Mahasiswa</a></li>
+                            <li><a href="{{ route('home') }}" class="hover:text-white transition">Beranda</a></li>
+                            <li><a href="{{ route('fruits.index') }}" class="hover:text-white transition">Katalog Buah</a></li>
+                            <li><a href="{{ route('fruits.index', ['sort' => 'price_asc']) }}" class="hover:text-white transition">Hemat Mahasiswa</a></li>
+                            <li><a href="{{ route('articles.index') }}" class="hover:text-white transition">Artikel Edukasi</a></li>
+                            <li><a href="{{ route('about') }}" class="hover:text-white transition">Tentang Kami</a></li>
                         </ul>
                     </div>
                     <div>
-                        <h3 class="font-heading text-sm font-semibold text-white tracking-wide uppercase mb-4">Akun & Pesanan</h3>
+                        <h3 class="font-heading text-sm font-semibold text-white tracking-wide uppercase mb-4">
+                            {{ auth()->check() && auth()->user()->isAdmin() ? 'Panel Admin' : 'Akun & Pesanan' }}
+                        </h3>
                         <ul class="space-y-2.5 text-sm text-green-100/75">
                             @guest
                                 <li><a href="{{ route('login') }}" class="hover:text-white transition">Masuk</a></li>
@@ -106,8 +107,10 @@
                             @else
                                 @if(auth()->user()->isAdmin())
                                     <li><a href="{{ route('admin.dashboard') }}" class="hover:text-white transition">Dashboard Admin</a></li>
-                                    <li><a href="{{ route('admin.orders.index') }}" class="hover:text-white transition">Manajemen Pesanan</a></li>
+                                    <li><a href="{{ route('admin.products.index') }}" class="hover:text-white transition">Produk Buah</a></li>
                                     <li><a href="{{ route('categories.index') }}" class="hover:text-white transition">Kategori</a></li>
+                                    <li><a href="{{ route('admin.articles.index') }}" class="hover:text-white transition">Artikel Edukasi</a></li>
+                                    <li><a href="{{ route('admin.orders.index') }}" class="hover:text-white transition">Manajemen Pesanan</a></li>
                                 @else
                                     <li><a href="{{ route('cart.index') }}" class="hover:text-white transition">Keranjang Belanja</a></li>
                                     <li><a href="{{ route('orders.index') }}" class="hover:text-white transition">Riwayat Pesanan</a></li>
@@ -120,13 +123,16 @@
                         <p class="text-sm text-green-100/75 leading-relaxed">
                             Buah pilihan segar setiap hari untuk mendukung gaya hidup sehat di lingkungan kampus.
                         </p>
+                        <a href="{{ route('about') }}" class="inline-flex items-center gap-1 mt-4 text-sm font-semibold text-green-300 hover:text-white transition">
+                            Tentang Fruitify
+                        </a>
                     </div>
                 </div>
             </div>
 
             <div class="mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-green-200/60">
                 <p>&copy; {{ date('Y') }} Fruitify. All rights reserved.</p>
-                <p>Dibuat dengan standar Fresh Orchard Editorial Design System.</p>
+                <p>Platform Buah Segar &amp; Edukasi Gizi Mahasiswa.</p>
             </div>
         </div>
     </footer>

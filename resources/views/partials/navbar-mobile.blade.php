@@ -1,10 +1,10 @@
 {{-- Mobile Navigation: Compact Top Utility Bar + Fixed Bottom Navbar --}}
 @php
     $isAdmin = auth()->check() && auth()->user()->isAdmin();
-    $berandaRoute = $isAdmin ? route('admin.dashboard') : route('products.index');
+    $berandaRoute = $isAdmin ? route('admin.dashboard') : route('home');
     $berandaActive = $isAdmin
         ? request()->routeIs('admin.dashboard')
-        : request()->routeIs('products.index');
+        : request()->routeIs('home', 'products.index');
 
     $buahActive = request()->routeIs('fruits.*');
 
@@ -17,15 +17,12 @@
 @endphp
 
 {{-- Compact Mobile Top Header (Brand + Cart + Account) --}}
-<header class="md:hidden sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-gray-100">
+<header class="md:hidden sticky top-0 z-40 bg-white/75 supports-[backdrop-filter]:bg-white/70 backdrop-blur-md backdrop-saturate-150 border-b border-gray-200/60 shadow-[0_4px_20px_rgba(17,24,39,0.05)]">
     <div class="px-4 h-14 flex items-center justify-between gap-3">
-        <a href="{{ route('products.index') }}" class="flex items-center gap-2 shrink-0">
-            <span class="flex items-center justify-center w-8 h-8 rounded-xl bg-gradient-to-b from-green-600 to-green-700 text-white shadow-sm">
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
-                    <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
-                </svg>
-            </span>
+        <a href="{{ route('home') }}" class="flex items-center gap-2 shrink-0">
+            <img src="{{ asset('images/fruitify-icon.png') }}"
+                 alt="Logo Fruitify"
+                 class="w-9 h-9 object-contain shrink-0">
             <span class="font-heading text-lg font-extrabold text-gray-900 tracking-tight">Fruitify</span>
         </a>
 
@@ -75,7 +72,7 @@
 
 {{-- Fixed Bottom Mobile Navbar (5 Items: Beranda, Buah, Riwayat, Artikel, Tentang) --}}
 <nav aria-label="Navigasi mobile"
-     class="md:hidden fixed bottom-0 inset-x-0 z-50 bg-white/95 backdrop-blur border-t border-gray-200 shadow-[0_-4px_20px_rgba(0,0,0,0.06)] pb-[env(safe-area-inset-bottom)]">
+     class="md:hidden fixed bottom-0 inset-x-0 z-50 bg-white/80 supports-[backdrop-filter]:bg-white/75 backdrop-blur-md backdrop-saturate-150 border-t border-gray-200/70 shadow-[0_-4px_24px_rgba(17,24,39,0.08)] pb-[env(safe-area-inset-bottom)]">
     <div class="grid grid-cols-5 h-16 px-0.5">
 
         {{-- 1. Beranda --}}

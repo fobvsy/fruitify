@@ -43,7 +43,7 @@ class AuthController extends Controller
                 ->with('success', 'Selamat datang kembali, ' . $user->name . '!');
         }
 
-        return redirect()->intended(route('products.index'))
+        return redirect()->intended(route('home'))
             ->with('success', 'Selamat datang kembali, ' . $user->name . '!');
     }
 
@@ -82,7 +82,7 @@ class AuthController extends Controller
         Auth::login($user);
         $request->session()->regenerate();
 
-        return redirect()->route('products.index')
+        return redirect()->route('home')
             ->with('success', 'Akun berhasil dibuat. Selamat berbelanja buah segar di Fruitify!');
     }
 
@@ -93,7 +93,7 @@ class AuthController extends Controller
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect()->route('products.index')
+        return redirect()->route('home')
             ->with('success', 'Anda telah berhasil keluar.');
     }
 }

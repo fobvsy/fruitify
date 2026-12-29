@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', 'Kelola Pesanan ' . $order->order_number . ' — Fruitify Admin')
+@section('title', 'Kelola Pesanan ' . $order->order_number . ' | Admin Fruitify')
 
 @section('content')
 <div class="mb-6">

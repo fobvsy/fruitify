@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title', 'Dashboard Admin — Fruitify')</title>
+    <title>@yield('title', 'Dashboard Admin | Fruitify')</title>
+    <link rel="icon" type="image/png" href="{{ asset('images/fruitify-icon.png') }}">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,12 +23,9 @@
                class="fixed lg:sticky top-0 left-0 z-50 h-screen w-64 bg-white border-r border-gray-200 flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-in-out shrink-0">
             <div class="h-16 px-5 border-b border-gray-100 flex items-center justify-between">
                 <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-2.5">
-                    <span class="flex items-center justify-center w-9 h-9 rounded-xl bg-gradient-to-b from-green-600 to-green-700 text-white shadow-sm">
-                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
-                            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
-                        </svg>
-                    </span>
+                    <img src="{{ asset('images/fruitify-icon.png') }}"
+                         alt="Logo Fruitify"
+                         class="w-10 h-10 object-contain shrink-0">
                     <div>
                         <span class="font-heading text-lg font-extrabold text-gray-900 tracking-tight block leading-none">Fruitify</span>
                         <span class="text-[11px] font-medium text-orange-500">Admin Panel</span>
@@ -66,8 +64,8 @@
                     Manajemen Pesanan
                 </a>
 
-                <a href="{{ route('products.index') }}"
-                   class="flex items-center gap-3 px-3.5 py-2.5 text-sm rounded-xl transition {{ request()->routeIs('products.*') ? 'bg-green-50 text-green-700 font-semibold' : 'text-gray-600 font-medium hover:bg-gray-100 hover:text-gray-900' }}">
+                <a href="{{ route('admin.products.index') }}"
+                   class="flex items-center gap-3 px-3.5 py-2.5 text-sm rounded-xl transition {{ request()->routeIs('admin.products.*', 'products.create', 'products.edit') ? 'bg-green-50 text-green-700 font-semibold' : 'text-gray-600 font-medium hover:bg-gray-100 hover:text-gray-900' }}">
                     <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="m7.5 4.27 9 5.15"/>
                         <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/>
@@ -86,8 +84,16 @@
                     Kategori
                 </a>
 
+                <a href="{{ route('admin.articles.index') }}"
+                   class="flex items-center gap-3 px-3.5 py-2.5 text-sm rounded-xl transition {{ request()->routeIs('admin.articles.*') ? 'bg-green-50 text-green-700 font-semibold' : 'text-gray-600 font-medium hover:bg-gray-100 hover:text-gray-900' }}">
+                    <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
+                    </svg>
+                    Artikel Edukasi
+                </a>
+
                 <div class="pt-4 mt-4 border-t border-gray-100">
-                    <a href="{{ route('products.index') }}"
+                    <a href="{{ route('home') }}"
                        class="flex items-center gap-3 px-3.5 py-2.5 text-sm font-medium text-gray-600 hover:bg-gray-100 hover:text-gray-900 rounded-xl transition">
                         <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
@@ -122,7 +128,7 @@
         {{-- Main Content Area (DESIGN.md Section 5.F) --}}
         <div class="flex-1 min-w-0 flex flex-col">
             {{-- Mobile Topbar --}}
-            <header class="lg:hidden sticky top-0 z-30 h-16 bg-white/95 backdrop-blur border-b border-gray-200 px-4 flex items-center justify-between">
+            <header class="lg:hidden sticky top-0 z-30 h-16 bg-white/75 supports-[backdrop-filter]:bg-white/70 backdrop-blur-md backdrop-saturate-150 border-b border-gray-200/70 shadow-[0_4px_20px_rgba(17,24,39,0.04)] px-4 flex items-center justify-between">
                 <button type="button" id="sidebar-open-btn"
                         class="inline-flex items-center justify-center w-10 h-10 rounded-xl border border-gray-200 text-gray-700"
                         aria-label="Buka menu sidebar">
@@ -130,8 +136,11 @@
                         <path d="M4 6h16M4 12h16M4 18h16"/>
                     </svg>
                 </button>
-                <span class="font-heading font-bold text-gray-900">Fruitify Admin</span>
-                <a href="{{ route('products.index') }}" class="text-xs font-semibold text-green-700">Katalog</a>
+                <a href="{{ route('admin.dashboard') }}" class="inline-flex items-center gap-2">
+                    <img src="{{ asset('images/fruitify-icon.png') }}" alt="Logo Fruitify" class="w-8 h-8 object-contain">
+                    <span class="font-heading font-bold text-gray-900">Fruitify Admin</span>
+                </a>
+                <a href="{{ route('home') }}" class="text-xs font-semibold text-green-700">Katalog</a>
             </header>
 
             <main class="flex-1 bg-stone-50 p-5 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto">

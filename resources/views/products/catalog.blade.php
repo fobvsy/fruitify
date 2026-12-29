@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Daftar Buah & Kategori — Fruitify')
+@section('title', 'Daftar Buah & Kategori | Fruitify')
 
 @section('content')
 <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
@@ -87,7 +87,7 @@
 @endif
 
 @if($products->isNotEmpty())
-    {{-- Product Card Grid (2-col on mobile, 3-col on desktop — same card partial as Beranda) --}}
+    {{-- Product Card Grid (2-col on mobile, 3-col on desktop) --}}
     <div class="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
         @foreach($products as $product)
             @include('partials.product-card', ['product' => $product])

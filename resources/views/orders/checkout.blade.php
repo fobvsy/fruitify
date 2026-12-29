@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Checkout Pesanan — Fruitify')
+@section('title', 'Checkout Pesanan | Fruitify')
 
 @section('content')
 <div class="mb-8">

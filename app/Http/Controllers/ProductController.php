@@ -2,8 +2,9 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Product;
 use App\Models\Category;
+use App\Models\EducationArticle;
+use App\Models\Product;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 
@@ -11,12 +12,24 @@ class ProductController extends Controller
 {
     public function index(Request $request)
     {
-        return view('products.index', $this->getCatalogData($request));
+        $data = $this->getCatalogData($request);
+        $data['featuredArticle'] = EducationArticle::published()
+            ->with(['author', 'products'])
+            ->latest('published_at')
+            ->latest()
+            ->first();
+
+        return view('products.index', $data);
     }
 
     public function catalog(Request $request)
     {
         return view('products.catalog', $this->getCatalogData($request));
+    }
+
+    public function adminIndex(Request $request)
+    {
+        return view('admin.products.index', $this->getCatalogData($request));
     }
 
     private function getCatalogData(Request $request): array
@@ -117,7 +130,7 @@ class ProductController extends Controller
 
         Product::create($data);
 
-        return redirect()->route('products.index')
+        return redirect()->route('admin.products.index')
             ->with('success', 'Produk berhasil ditambahkan.');
     }
 
@@ -151,7 +164,7 @@ class ProductController extends Controller
 
         $product->update($data);
 
-        return redirect()->route('products.index')
+        return redirect()->route('admin.products.index')
             ->with('success', 'Produk berhasil diperbarui.');
     }
 
@@ -163,7 +176,7 @@ class ProductController extends Controller
 
         $product->delete();
 
-        return redirect()->route('products.index')
+        return redirect()->route('admin.products.index')
             ->with('success', 'Produk berhasil dihapus.');
     }
 }

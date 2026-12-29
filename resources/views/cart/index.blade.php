@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Keranjang Belanja — Fruitify')
+@section('title', 'Keranjang Belanja | Fruitify')
 
 @section('content')
 <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
@@ -15,7 +15,7 @@
     </div>
 
     <div class="flex items-center gap-2.5">
-        <a href="{{ route('products.index') }}#katalog"
+        <a href="{{ route('fruits.index') }}"
            class="bg-white hover:bg-green-50 text-gray-800 border border-gray-200 text-sm font-medium rounded-xl px-5 py-2.5 transition">
             + Tambah Buah Lain
         </a>
@@ -196,12 +196,12 @@
         </span>
         <h2 class="text-lg font-semibold text-gray-900">Keranjang belanja masih kosong</h2>
         <p class="mt-1.5 text-sm text-gray-600 max-w-md mx-auto">
-            Yuk jelajahi katalog buah segar Fruitify dan tambahkan buah pilihanmu ke keranjang.
+            Pilih buah segar dari katalog Fruitify untuk mulai mengisi keranjangmu.
         </p>
         <div class="mt-6">
-            <a href="{{ route('products.index') }}#katalog"
+            <a href="{{ route('fruits.index') }}"
                class="inline-flex items-center justify-center bg-gradient-to-b from-green-600 to-green-700 hover:from-green-700 hover:to-green-800 text-white font-semibold rounded-xl px-6 py-2.5 text-sm shadow-sm transition">
-                Jelajahi Katalog Buah
+                Lihat Daftar Buah
             </a>
         </div>
     </div>

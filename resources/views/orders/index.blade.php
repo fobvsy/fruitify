@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Riwayat Pesanan — Fruitify')
+@section('title', 'Riwayat Pesanan | Fruitify')
 
 @section('content')
 <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
@@ -13,7 +13,7 @@
             Pantau status pembayaran dan pengiriman seluruh pesanan buah segarmu.
         </p>
     </div>
-    <a href="{{ route('products.index') }}#katalog"
+    <a href="{{ route('fruits.index') }}"
        class="inline-flex items-center justify-center bg-gradient-to-b from-green-600 to-green-700 hover:from-green-700 hover:to-green-800 text-white text-sm font-semibold rounded-xl px-5 py-2.5 shadow-sm transition shrink-0">
         Belanja Buah Lagi
     </a>
@@ -116,7 +116,7 @@
             @endif
         </p>
         <div class="mt-6">
-            <a href="{{ route('products.index') }}#katalog"
+            <a href="{{ route('fruits.index') }}"
                class="inline-flex items-center justify-center bg-gradient-to-b from-green-600 to-green-700 hover:from-green-700 hover:to-green-800 text-white font-semibold rounded-xl px-6 py-2.5 text-sm shadow-sm transition">
                 Mulai Belanja
             </a>
