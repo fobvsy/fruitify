@@ -23,12 +23,20 @@ class AppServiceProvider extends ServiceProvider
     {
         View::composer('layouts.app', function ($view) {
             $cartCount = 0;
+            $cartTotal = 0;
 
             if (Auth::check() && Auth::user()->isMahasiswa()) {
-                $cartCount = (int) Auth::user()->carts()->sum('quantity');
+                $cartItems = Auth::user()->carts()->with('product:id,price')->get();
+                $cartCount = (int) $cartItems->sum('quantity');
+                $cartTotal = (int) round($cartItems->sum(
+                    fn ($item) => $item->quantity * (float) ($item->product?->price ?? 0)
+                ));
             }
 
-            $view->with('cartCount', $cartCount);
+            $view->with([
+                'cartCount' => $cartCount,
+                'cartTotal' => $cartTotal,
+            ]);
         });
     }
 }

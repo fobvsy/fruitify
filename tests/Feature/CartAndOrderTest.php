@@ -73,6 +73,109 @@ class CartAndOrderTest extends TestCase
         $this->assertDatabaseMissing('carts', ['id' => $cart->id]);
     }
 
+    public function test_cart_store_returns_json_without_redirect_for_ajax_requests(): void
+    {
+        $student = User::factory()->create(['role' => User::ROLE_MAHASISWA]);
+        $apple = $this->createProduct(['name' => 'Apel Malang', 'price' => 25000, 'stock' => 2]);
+        $mango = $this->createProduct(['name' => 'Mangga Harum Manis', 'price' => 15000, 'stock' => 5]);
+
+        // Guest gets 401 JSON
+        $this->postJson(route('cart.store'), ['product_id' => $apple->id])
+            ->assertUnauthorized();
+
+        // First add -> count 1, total 25.000
+        $this->actingAs($student)
+            ->postJson(route('cart.store'), ['product_id' => $apple->id])
+            ->assertOk()
+            ->assertJson([
+                'product_name' => 'Apel Malang',
+                'cart_count' => 1,
+                'cart_total' => 25000,
+                'cart_total_formatted' => 'Rp 25.000',
+                'item_quantity' => 1,
+            ]);
+
+        // Second add of another product -> count 2, total 40.000
+        $this->actingAs($student)
+            ->postJson(route('cart.store'), ['product_id' => $mango->id])
+            ->assertOk()
+            ->assertJson([
+                'cart_count' => 2,
+                'cart_total' => 40000,
+                'cart_total_formatted' => 'Rp 40.000',
+            ]);
+
+        // Exceeding stock returns 422 JSON with clear message
+        $this->actingAs($student)
+            ->postJson(route('cart.store'), ['product_id' => $apple->id, 'quantity' => 2])
+            ->assertUnprocessable()
+            ->assertJsonStructure(['message']);
+    }
+
+    public function test_cart_page_update_delete_and_clear_return_json_for_ajax_requests(): void
+    {
+        $student = User::factory()->create(['role' => User::ROLE_MAHASISWA]);
+        $apple = $this->createProduct(['name' => 'Apel Malang', 'price' => 20000, 'stock' => 4]);
+        $banana = $this->createProduct(['name' => 'Pisang Cavendish', 'price' => 15000, 'stock' => 5]);
+
+        $appleCart = Cart::create(['user_id' => $student->id, 'product_id' => $apple->id, 'quantity' => 1]);
+        $bananaCart = Cart::create(['user_id' => $student->id, 'product_id' => $banana->id, 'quantity' => 2]);
+
+        // Update quantity via PATCH JSON
+        $this->actingAs($student)
+            ->patchJson(route('cart.update', $appleCart), ['quantity' => 3])
+            ->assertOk()
+            ->assertJson([
+                'product_types' => 2,
+                'total_quantity' => 5,
+                'total_amount' => 90000,
+                'total_amount_formatted' => 'Rp 90.000',
+                'has_stock_issue' => false,
+                'is_empty' => false,
+                'item' => [
+                    'id' => $appleCart->id,
+                    'quantity' => 3,
+                    'stock' => 4,
+                    'subtotal' => 60000,
+                    'subtotal_formatted' => 'Rp 60.000',
+                    'insufficient_stock' => false,
+                ],
+            ]);
+
+        // Exceed stock via PATCH JSON returns 422
+        $this->actingAs($student)
+            ->patchJson(route('cart.update', $appleCart), ['quantity' => 5])
+            ->assertUnprocessable()
+            ->assertJsonStructure(['message', 'max_stock']);
+
+        // Delete one item via DELETE JSON
+        $this->actingAs($student)
+            ->deleteJson(route('cart.destroy', $appleCart))
+            ->assertOk()
+            ->assertJson([
+                'removed_id' => $appleCart->id,
+                'product_types' => 1,
+                'total_quantity' => 2,
+                'total_amount' => 30000,
+                'total_amount_formatted' => 'Rp 30.000',
+                'is_empty' => false,
+            ]);
+
+        // Clear remaining items via DELETE JSON
+        $this->actingAs($student)
+            ->deleteJson(route('cart.clear'))
+            ->assertOk()
+            ->assertJson([
+                'product_types' => 0,
+                'total_quantity' => 0,
+                'total_amount' => 0,
+                'total_amount_formatted' => 'Rp 0',
+                'is_empty' => true,
+            ]);
+
+        $this->assertDatabaseMissing('carts', ['id' => $bananaCart->id]);
+    }
+
     public function test_checkout_creates_order_snapshots_decrements_stock_and_clears_cart(): void
     {
         $student = User::factory()->create(['role' => User::ROLE_MAHASISWA]);

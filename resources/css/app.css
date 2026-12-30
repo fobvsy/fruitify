@@ -35,3 +35,75 @@
         font-family: var(--font-heading);
     }
 }
+
+@keyframes cart-dock-bump {
+    0% {
+        transform: scale(1);
+    }
+    35% {
+        transform: scale(1.06) translateY(-2px);
+    }
+    70% {
+        transform: scale(0.98);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+@keyframes cart-badge-pop {
+    0% {
+        transform: scale(0.75);
+    }
+    55% {
+        transform: scale(1.22);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+@keyframes cart-toast-in {
+    0% {
+        opacity: 0;
+        transform: translateY(8px) scale(0.97);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.animate-cart-dock-bump {
+    animation: cart-dock-bump 360ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.animate-cart-badge-pop {
+    animation: cart-badge-pop 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.animate-cart-toast-in {
+    animation: cart-toast-in 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes cart-value-flash {
+    0% {
+        color: #16a34a;
+    }
+    100% {
+        color: #111827;
+    }
+}
+
+.animate-cart-value-flash {
+    animation: cart-value-flash 450ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .animate-cart-dock-bump,
+    .animate-cart-badge-pop,
+    .animate-cart-toast-in,
+    .animate-cart-value-flash {
+        animation: none;
+    }
+}
