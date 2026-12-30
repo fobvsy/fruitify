@@ -53,7 +53,7 @@
                 </nav>
             </div>
 
-            {{-- Right: Search Bar + Cart Badge + Auth/Profile --}}
+            {{-- Right: Search Bar + Auth/Profile --}}
             <div class="flex items-center gap-3 shrink-0">
                 <form action="{{ route('fruits.index') }}" method="GET" class="hidden lg:flex items-center relative">
                     <svg class="w-4 h-4 text-gray-400 absolute left-3.5 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -68,17 +68,6 @@
 
                 @guest
                     <a href="{{ route('login') }}"
-                       title="Keranjang Belanja"
-                       aria-label="Masuk untuk membuka keranjang"
-                       class="relative inline-flex items-center justify-center w-10 h-10 rounded-xl border border-gray-200 bg-white text-gray-700 hover:bg-green-50 hover:text-green-700 transition">
-                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <circle cx="8" cy="21" r="1"/>
-                            <circle cx="19" cy="21" r="1"/>
-                            <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>
-                        </svg>
-                    </a>
-
-                    <a href="{{ route('login') }}"
                        class="inline-flex items-center bg-white hover:bg-green-50 text-gray-800 border border-gray-200 text-sm font-medium rounded-xl px-4 py-2 transition">
                         Masuk
                     </a>
@@ -87,24 +76,6 @@
                         Daftar
                     </a>
                 @else
-                    @if(auth()->user()->isMahasiswa())
-                        <a href="{{ route('cart.index') }}"
-                           title="Keranjang Belanja"
-                           aria-label="Keranjang Belanja ({{ $cartCount ?? 0 }} item)"
-                           class="relative inline-flex items-center justify-center w-10 h-10 rounded-xl border border-gray-200 bg-white text-gray-700 hover:bg-green-50 hover:text-green-700 transition">
-                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <circle cx="8" cy="21" r="1"/>
-                                <circle cx="19" cy="21" r="1"/>
-                                <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>
-                            </svg>
-                            @if(($cartCount ?? 0) > 0)
-                                <span class="absolute -top-1.5 -right-1.5 min-w-[20px] h-5 px-1.5 rounded-full bg-orange-500 text-white text-[11px] font-bold flex items-center justify-center shadow-sm">
-                                    {{ $cartCount > 99 ? '99+' : $cartCount }}
-                                </span>
-                            @endif
-                        </a>
-                    @endif
-
                     <div class="flex items-center gap-2 pl-2 border-l border-gray-200">
                         <div class="flex items-center gap-2">
                             <span class="w-9 h-9 rounded-xl {{ $isAdmin ? 'bg-green-950 text-white' : 'bg-green-50 text-green-700' }} font-heading text-xs font-bold flex items-center justify-center uppercase shrink-0">

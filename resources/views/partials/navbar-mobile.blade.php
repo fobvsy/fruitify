@@ -16,7 +16,7 @@
         : request()->routeIs('orders.*');
 @endphp
 
-{{-- Compact Mobile Top Header (Brand + Cart + Account) --}}
+{{-- Compact Mobile Top Header (Brand + Account) --}}
 <header class="md:hidden sticky top-0 z-40 bg-white/75 supports-[backdrop-filter]:bg-white/70 backdrop-blur-md backdrop-saturate-150 border-b border-gray-200/60 shadow-[0_4px_20px_rgba(17,24,39,0.05)]">
     <div class="px-4 h-14 flex items-center justify-between gap-3">
         <a href="{{ route('home') }}" class="flex items-center gap-2 shrink-0">
@@ -29,35 +29,10 @@
         <div class="flex items-center gap-2 shrink-0">
             @guest
                 <a href="{{ route('login') }}"
-                   aria-label="Masuk untuk membuka keranjang"
-                   class="relative inline-flex items-center justify-center w-9 h-9 rounded-xl border border-gray-200 bg-white text-gray-700">
-                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <circle cx="8" cy="21" r="1"/>
-                        <circle cx="19" cy="21" r="1"/>
-                        <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>
-                    </svg>
-                </a>
-                <a href="{{ route('login') }}"
                    class="inline-flex items-center bg-gradient-to-b from-green-600 to-green-700 text-white text-xs font-semibold rounded-xl px-3.5 py-2 shadow-sm">
                     Masuk
                 </a>
             @else
-                @if(auth()->user()->isMahasiswa())
-                    <a href="{{ route('cart.index') }}"
-                       aria-label="Keranjang Belanja ({{ $cartCount ?? 0 }} item)"
-                       class="relative inline-flex items-center justify-center w-9 h-9 rounded-xl border border-gray-200 bg-white text-gray-700">
-                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <circle cx="8" cy="21" r="1"/>
-                            <circle cx="19" cy="21" r="1"/>
-                            <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>
-                        </svg>
-                        @if(($cartCount ?? 0) > 0)
-                            <span class="absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-orange-500 text-white text-[10px] font-bold flex items-center justify-center shadow-sm">
-                                {{ $cartCount > 99 ? '99+' : $cartCount }}
-                            </span>
-                        @endif
-                    </a>
-                @endif
                 <form action="{{ route('logout') }}" method="POST" class="inline">
                     @csrf
                     <button type="submit"

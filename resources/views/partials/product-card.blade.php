@@ -100,11 +100,12 @@
                 </svg>
             </button>
         @else
-            <form action="{{ route('cart.store') }}" method="POST" class="shrink-0">
+            <form action="{{ route('cart.store') }}" method="POST" data-cart-add data-product-name="{{ $product->name }}" class="shrink-0">
                 @csrf
                 <input type="hidden" name="product_id" value="{{ $product->id }}">
                 <button type="submit"
-                        title="Quick-Add {{ $product->name }} ke keranjang"
+                        data-cart-btn="icon"
+                        title="Tambah {{ $product->name }} ke keranjang"
                         aria-label="Tambah {{ $product->name }} ke keranjang"
                         class="{{ $compact ? 'w-8 h-8 sm:w-9 sm:h-9' : 'w-8 h-8 sm:w-10 sm:h-10' }} rounded-lg sm:rounded-xl bg-gradient-to-b from-green-600 to-green-700 hover:from-green-700 hover:to-green-800 text-white flex items-center justify-center shadow-sm transition cursor-pointer">
                     <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -142,10 +143,11 @@
                         </button>
                     </form>
                 @elseif($product->stock > 0)
-                    <form action="{{ route('cart.store') }}" method="POST" class="w-full">
+                    <form action="{{ route('cart.store') }}" method="POST" data-cart-add data-product-name="{{ $product->name }}" class="w-full">
                         @csrf
                         <input type="hidden" name="product_id" value="{{ $product->id }}">
                         <button type="submit"
+                                data-cart-btn="full"
                                 class="w-full inline-flex items-center justify-center gap-1 bg-green-50 hover:bg-green-600 text-green-700 hover:text-white border border-green-200 hover:border-green-600 text-xs sm:text-sm font-semibold rounded-lg sm:rounded-xl px-2 sm:px-4 py-1.5 sm:py-2 transition cursor-pointer">
                             <span class="sm:hidden">+ Keranjang</span>
                             <span class="hidden sm:inline">+ Tambah ke Keranjang</span>

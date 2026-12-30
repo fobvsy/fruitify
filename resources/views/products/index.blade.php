@@ -83,10 +83,11 @@
                         </a>
                     @elseif($featuredProduct->stock > 0)
                         @auth
-                            <form action="{{ route('cart.store') }}" method="POST" class="shrink-0">
+                            <form action="{{ route('cart.store') }}" method="POST" data-cart-add data-product-name="{{ $featuredProduct->name }}" class="shrink-0">
                                 @csrf
                                 <input type="hidden" name="product_id" value="{{ $featuredProduct->id }}">
                                 <button type="submit"
+                                        data-cart-btn="icon"
                                         title="Tambah {{ $featuredProduct->name }} ke keranjang"
                                         aria-label="Tambah {{ $featuredProduct->name }} ke keranjang"
                                         class="w-10 h-10 rounded-xl bg-gradient-to-b from-green-600 to-green-700 hover:from-green-700 hover:to-green-800 text-white flex items-center justify-center shadow-sm transition cursor-pointer">
