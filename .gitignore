@@ -25,3 +25,6 @@ _ide_helper.php
 Homestead.json
 Homestead.yaml
 Thumbs.db
+/AZURE_DEPLOY.md
+/azure/
+/.github/workflows/azure-deploy.yml
