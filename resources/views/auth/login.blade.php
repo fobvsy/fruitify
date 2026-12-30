@@ -6,31 +6,41 @@
 <div class="max-w-5xl mx-auto my-4 lg:my-8 bg-white border border-gray-200 rounded-3xl overflow-hidden shadow-sm grid grid-cols-1 lg:grid-cols-2">
 
     {{-- Left Editorial Column --}}
-    <div class="relative bg-green-950 text-white p-8 sm:p-12 flex flex-col justify-between overflow-hidden min-h-[260px] lg:min-h-[540px]">
+    <div class="relative bg-green-950 text-white p-8 sm:p-10 lg:p-12 flex flex-col justify-between gap-10 overflow-hidden min-h-[280px] lg:min-h-[480px]">
         <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-green-600/25 blur-3xl" aria-hidden="true"></div>
         <div class="absolute -bottom-20 -left-20 w-64 h-64 rounded-full bg-orange-500/20 blur-3xl" aria-hidden="true"></div>
 
         <div class="relative z-10">
-            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur text-green-100 text-xs font-semibold">
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/10 backdrop-blur text-green-100 text-xs font-semibold">
                 <span class="w-1.5 h-1.5 rounded-full bg-orange-500" aria-hidden="true"></span>
                 Fruitify Kampus
             </span>
-            <h2 class="mt-6 text-3xl sm:text-4xl font-bold tracking-tight leading-tight text-white">
+            <h2 class="mt-5 text-3xl sm:text-4xl font-bold tracking-tight leading-tight text-white">
                 Segar setiap hari untuk mendukung aktivitas kampusmu.
             </h2>
-            <p class="mt-4 text-sm sm:text-base text-green-100/80 leading-relaxed">
+            <p class="mt-4 text-sm sm:text-base text-green-100/80 leading-relaxed max-w-md">
                 Masuk untuk mengatur keranjang belanja buah segar, menyelesaikan checkout, dan memantau status pesananmu.
             </p>
         </div>
 
-        <div class="relative z-10 mt-8 pt-6 border-t border-white/10 grid grid-cols-2 gap-4 text-xs text-green-100/75">
-            <div>
-                <p class="font-semibold text-white">Akun Mahasiswa</p>
-                <p class="mt-0.5">Belanja &amp; lacak pesanan harian.</p>
+        <div class="relative z-10 pt-6 border-t border-white/10 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div class="rounded-2xl bg-white/5 border border-white/10 p-4">
+                <div class="w-8 h-8 rounded-xl bg-green-600/30 text-green-200 flex items-center justify-center mb-3" aria-hidden="true">
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                    </svg>
+                </div>
+                <p class="text-sm font-semibold text-white">Belanja Praktis</p>
+                <p class="mt-1 text-xs text-green-100/75 leading-relaxed">Pilih buah segar favorit dan simpan langsung di keranjangmu.</p>
             </div>
-            <div>
-                <p class="font-semibold text-white">Akun Admin</p>
-                <p class="mt-0.5">Kelola katalog &amp; transaksi masuk.</p>
+            <div class="rounded-2xl bg-white/5 border border-white/10 p-4">
+                <div class="w-8 h-8 rounded-xl bg-orange-500/20 text-orange-200 flex items-center justify-center mb-3" aria-hidden="true">
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+                    </svg>
+                </div>
+                <p class="text-sm font-semibold text-white">Lacak Pesanan</p>
+                <p class="mt-1 text-xs text-green-100/75 leading-relaxed">Pantau proses pengemasan hingga pengantaran ke area kampus.</p>
             </div>
         </div>
     </div>
@@ -81,12 +91,6 @@
                 Masuk
             </button>
         </form>
-
-        <div class="mt-7 pt-5 border-t border-gray-100 text-xs text-gray-500 bg-green-50/70 rounded-2xl p-4 space-y-1">
-            <p class="font-semibold text-green-800">Akun Demo (setelah seeding):</p>
-            <p>Admin: <code class="font-mono text-gray-700">admin@fruitify.test</code> / <code class="font-mono text-gray-700">password</code></p>
-            <p>Mahasiswa: <code class="font-mono text-gray-700">mahasiswa@fruitify.test</code> / <code class="font-mono text-gray-700">password</code></p>
-        </div>
     </div>
 </div>
 @endsection
